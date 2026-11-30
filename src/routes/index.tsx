@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { AskForm } from "@/components/AskForm";
-import { QUOTES } from "@/data/quotes";
+import { dailyPassage, utcDate } from "@/lib/daily";
+import { BookmarkButton } from "@/components/reference/BookmarkButton";
 import { PHILOSOPHERS } from "@/data/philosophers";
 import { THEMES } from "@/data/themes";
 import { loadHistory, type HistoryEntry } from "@/lib/history";
@@ -10,6 +11,10 @@ import { isSolved } from "@/lib/wordsearch-progress";
 import { useEffect, useState } from "react";
 
 export const Route = createFileRoute("/")({
+  loader: () => {
+    const date = utcDate();
+    return { date, daily: dailyPassage(date) };
+  },
   head: () => ({
     meta: [
       { title: "The Stoic Reference — Ask the Stoics" },
@@ -25,6 +30,8 @@ export const Route = createFileRoute("/")({
           "Type any question about life. Get sourced Stoic quotes with modern interpretations.",
       },
       { property: "og:url", content: "https://askthestoics.org/" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://askthestoics.org/" }],
   }),
@@ -32,7 +39,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const daily = pickDaily();
+  const { daily, date } = Route.useLoaderData();
   const dailyPuzzle = pickDailyPuzzle();
   const [recent, setRecent] = useState<HistoryEntry[]>([]);
   const [puzzleSolved, setPuzzleSolved] = useState(false);
@@ -41,7 +48,11 @@ function Index() {
     setPuzzleSolved(isSolved(dailyPuzzle.id));
   }, [dailyPuzzle.id]);
 
-  const dateLabel = new Date().toLocaleDateString(undefined, { month: "long", day: "numeric" });
+  const dateLabel = new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 
   return (
     <div className="mx-auto max-w-6xl px-6 md:px-10 pt-8 pb-16">
@@ -51,25 +62,27 @@ function Index() {
           {/* Specimen — the daily meditation */}
           <section className="col-span-12 lg:col-span-8 p-8 md:p-16 lg:border-r border-border relative group">
             <span
-              className="absolute top-8 left-8 md:top-10 md:left-10 font-display text-3xl text-foreground/15 select-none transition-opacity group-hover:text-foreground/30"
+              className="absolute top-3 left-3 md:top-4 md:left-4 font-display text-3xl text-foreground/15 select-none transition-opacity group-hover:text-foreground/30"
               aria-hidden
             >
               &#10033;
             </span>
 
-            <div className="flex items-center gap-4 small-caps text-[10px] text-foreground/60 mb-10 animate-fade-in">
+            <div className="flex flex-wrap items-center gap-3 small-caps text-[10px] text-foreground/60 mb-8 animate-fade-in">
               <span>Daily Specimen</span>
-              <span className="h-px w-12 bg-border rule-extend" aria-hidden />
+              <span className="h-px w-8 bg-border rule-extend" aria-hidden />
               <span className="text-foreground/40">{dateLabel}</span>
             </div>
 
-            <blockquote className="pullquote text-3xl md:text-5xl lg:text-[3.4rem] animate-fade-in">
-              {daily.text}
+            <blockquote className="pullquote text-2xl md:text-4xl animate-fade-in">
+              {daily.text.length > 140
+                ? `${daily.text.slice(0, daily.text.lastIndexOf(" ", 140))}…`
+                : daily.text}
             </blockquote>
 
-            <div className="mt-10 flex items-center gap-5">
-              <span className="h-px w-8 bg-foreground" aria-hidden />
-              <div>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <span className="h-px w-6 bg-foreground shrink-0" aria-hidden />
+              <div className="min-w-0 flex-1">
                 <Link
                   to="/philosophers/$slug"
                   params={{ slug: authorSlug(daily.author) }}
@@ -83,12 +96,14 @@ function Index() {
                 </span>
               </div>
               <Link
-                to="/q/$id"
-                params={{ id: daily.id }}
+                to="/today"
                 className="ml-auto small-caps text-[10px] text-foreground/60 hover:text-ink hover:translate-x-1 transition-transform"
               >
                 Read &rarr;
               </Link>
+            </div>
+            <div className="mt-4">
+              <BookmarkButton id={daily.id} />
             </div>
           </section>
 
@@ -147,6 +162,32 @@ function Index() {
           </span>
         </div>
       </div>
+
+      <section className="mt-14 border-y border-border py-8">
+        <h2 className="font-display italic text-2xl mb-6">A life of reading and practice</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-7 text-sm">
+          <Link to="/library">
+            <span className="font-display text-lg block mb-2">The Library →</span>
+            <span className="text-xs text-muted-foreground">16 complete primary works</span>
+          </Link>
+          <Link to="/lexicon">
+            <span className="font-display text-lg block mb-2">The Lexicon →</span>
+            <span className="text-xs text-muted-foreground">27 concepts and distinctions</span>
+          </Link>
+          <Link to="/practice">
+            <span className="font-display text-lg block mb-2">Daily Practice →</span>
+            <span className="text-xs text-muted-foreground">Five deliberate exercises</span>
+          </Link>
+          <Link to="/guides">
+            <span className="font-display text-lg block mb-2">Reading Paths →</span>
+            <span className="text-xs text-muted-foreground">A primer and four themed paths</span>
+          </Link>
+          <Link to="/notebook">
+            <span className="font-display text-lg block mb-2">Your Notebook →</span>
+            <span className="text-xs text-muted-foreground">Saved passages and reflections</span>
+          </Link>
+        </div>
+      </section>
 
       {/* Recent inquiries — only when present */}
       {recent.length > 0 ? (
@@ -231,14 +272,6 @@ function Index() {
       </section>
     </div>
   );
-}
-
-function pickDaily() {
-  const now = new Date();
-  const dayIdx = Math.floor(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) / 86400000,
-  );
-  return QUOTES[dayIdx % QUOTES.length];
 }
 
 function authorSlug(name: string): string {

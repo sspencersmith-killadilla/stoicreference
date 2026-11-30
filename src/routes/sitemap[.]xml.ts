@@ -3,6 +3,10 @@ import type {} from "@tanstack/react-start";
 import { QUOTES } from "@/data/quotes";
 import { PHILOSOPHERS } from "@/data/philosophers";
 import { THEMES } from "@/data/themes";
+import { LIBRARY } from "@/data/library-catalog";
+import { LEXICON } from "@/data/lexicon";
+import { EXERCISES } from "@/data/practice";
+import { GUIDES } from "@/data/guides";
 
 const BASE_URL = "https://askthestoics.org";
 
@@ -18,6 +22,11 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const staticEntries: SitemapEntry[] = [
           { path: "/", changefreq: "daily", priority: "1.0" },
+          { path: "/library", priority: "0.9" },
+          { path: "/lexicon", priority: "0.8" },
+          { path: "/practice", priority: "0.8" },
+          { path: "/guides", priority: "0.8" },
+          { path: "/today", changefreq: "daily", priority: "0.8" },
           { path: "/what-is-stoicism", changefreq: "monthly", priority: "0.9" },
           { path: "/stoic-quotes", changefreq: "weekly", priority: "0.9" },
           { path: "/memento-mori", changefreq: "monthly", priority: "0.9" },
@@ -29,6 +38,13 @@ export const Route = createFileRoute("/sitemap.xml")({
         ];
 
         const dynamicEntries: SitemapEntry[] = [
+          ...LIBRARY.flatMap((w) => [
+            { path: `/library/${w.slug}`, priority: "0.8" },
+            ...w.chapters.map((c) => ({ path: `/library/${w.slug}/${c.id}`, priority: "0.6" })),
+          ]),
+          ...LEXICON.map((t) => ({ path: `/lexicon/${t.slug}`, priority: "0.7" })),
+          ...EXERCISES.map((e) => ({ path: `/practice/${e.slug}`, priority: "0.7" })),
+          ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, priority: "0.7" })),
           ...PHILOSOPHERS.map((p) => ({
             path: `/philosophers/${p.slug}`,
             changefreq: "monthly" as const,

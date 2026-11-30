@@ -12,3 +12,7 @@
 <!-- LOVABLE:END -->
 
 - Keep the favicon as a self-contained SVG derived from the site's existing identity glyph, linked in the root head, so it stays crisp at browser-tab sizes without font dependencies.
+- Keep canonical text in edition-credited, per-work JSON files loaded on demand; the separate catalog prevents all full texts entering every page bundle.
+- Keep personal notes, practice drafts, bookmarks, and progress in a versioned browser-only notebook with explicit export/import; this avoids transmitting private reflection to the Ask service.
+- Use a shared UTC calendar and sourced passage collection for the homepage, daily reader, and RSS so daily selections stay consistent.
+- Link quote citations to available edition chapters, labeling them as cited context rather than asserting exact wording across translations.

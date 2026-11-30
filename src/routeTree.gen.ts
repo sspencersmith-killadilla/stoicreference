@@ -13,21 +13,38 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as CoverageRouteImport } from './routes/coverage'
+import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as HistoryRouteImport } from './routes/history'
+import { Route as LexiconRouteImport } from './routes/lexicon'
+import { Route as LibraryRouteImport } from './routes/library'
 import { Route as MementoMoriRouteImport } from './routes/memento-mori'
+import { Route as NotebookRouteImport } from './routes/notebook'
 import { Route as PhilosophersRouteImport } from './routes/philosophers'
+import { Route as PracticeRouteImport } from './routes/practice'
+import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StoicQuotesRouteImport } from './routes/stoic-quotes'
 import { Route as ThemesRouteImport } from './routes/themes'
+import { Route as TodayRouteImport } from './routes/today'
 import { Route as WhatIsStoicismRouteImport } from './routes/what-is-stoicism'
 import { Route as WordsearchRouteImport } from './routes/wordsearch'
 import { Route as ApiAskRouteImport } from './routes/api/ask'
+import { Route as GuidesIndexRouteImport } from './routes/guides.index'
+import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
+import { Route as LexiconIndexRouteImport } from './routes/lexicon.index'
+import { Route as LexiconTermRouteImport } from './routes/lexicon.$term'
+import { Route as LibraryIndexRouteImport } from './routes/library.index'
+import { Route as LibraryWorkRouteImport } from './routes/library.$work'
 import { Route as PhilosophersIndexRouteImport } from './routes/philosophers.index'
 import { Route as PhilosophersSlugRouteImport } from './routes/philosophers.$slug'
+import { Route as PracticeIndexRouteImport } from './routes/practice.index'
+import { Route as PracticeExerciseRouteImport } from './routes/practice.$exercise'
 import { Route as QIdRouteImport } from './routes/q.$id'
 import { Route as ThemesIndexRouteImport } from './routes/themes.index'
 import { Route as ThemesSlugRouteImport } from './routes/themes.$slug'
 import { Route as ApiAdminSeedQuotesRouteImport } from './routes/api/admin.seed-quotes'
+import { Route as LibraryWorkIndexRouteImport } from './routes/library.$work.index'
+import { Route as LibraryWorkChapterRouteImport } from './routes/library.$work.$chapter'
 import { Route as ApiPublicOgQIdRouteImport } from './routes/api/public/og/q.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -50,9 +67,24 @@ const CoverageRoute = CoverageRouteImport.update({
   path: '/coverage',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesRoute = GuidesRouteImport.update({
+  id: '/guides',
+  path: '/guides',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HistoryRoute = HistoryRouteImport.update({
   id: '/history',
   path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LexiconRoute = LexiconRouteImport.update({
+  id: '/lexicon',
+  path: '/lexicon',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryRoute = LibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MementoMoriRoute = MementoMoriRouteImport.update({
@@ -60,9 +92,24 @@ const MementoMoriRoute = MementoMoriRouteImport.update({
   path: '/memento-mori',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotebookRoute = NotebookRouteImport.update({
+  id: '/notebook',
+  path: '/notebook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PhilosophersRoute = PhilosophersRouteImport.update({
   id: '/philosophers',
   path: '/philosophers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PracticeRoute = PracticeRouteImport.update({
+  id: '/practice',
+  path: '/practice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RssDotxmlRoute = RssDotxmlRouteImport.update({
+  id: '/rss.xml',
+  path: '/rss.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -80,6 +127,11 @@ const ThemesRoute = ThemesRouteImport.update({
   path: '/themes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TodayRoute = TodayRouteImport.update({
+  id: '/today',
+  path: '/today',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhatIsStoicismRoute = WhatIsStoicismRouteImport.update({
   id: '/what-is-stoicism',
   path: '/what-is-stoicism',
@@ -95,6 +147,36 @@ const ApiAskRoute = ApiAskRouteImport.update({
   path: '/api/ask',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => GuidesRoute,
+} as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => GuidesRoute,
+} as any)
+const LexiconIndexRoute = LexiconIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LexiconRoute,
+} as any)
+const LexiconTermRoute = LexiconTermRouteImport.update({
+  id: '/$term',
+  path: '/$term',
+  getParentRoute: () => LexiconRoute,
+} as any)
+const LibraryIndexRoute = LibraryIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibraryRoute,
+} as any)
+const LibraryWorkRoute = LibraryWorkRouteImport.update({
+  id: '/$work',
+  path: '/$work',
+  getParentRoute: () => LibraryRoute,
+} as any)
 const PhilosophersIndexRoute = PhilosophersIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -104,6 +186,16 @@ const PhilosophersSlugRoute = PhilosophersSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => PhilosophersRoute,
+} as any)
+const PracticeIndexRoute = PracticeIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PracticeRoute,
+} as any)
+const PracticeExerciseRoute = PracticeExerciseRouteImport.update({
+  id: '/$exercise',
+  path: '/$exercise',
+  getParentRoute: () => PracticeRoute,
 } as any)
 const QIdRoute = QIdRouteImport.update({
   id: '/q/$id',
@@ -125,6 +217,16 @@ const ApiAdminSeedQuotesRoute = ApiAdminSeedQuotesRouteImport.update({
   path: '/api/admin/seed-quotes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibraryWorkIndexRoute = LibraryWorkIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibraryWorkRoute,
+} as any)
+const LibraryWorkChapterRoute = LibraryWorkChapterRouteImport.update({
+  id: '/$chapter',
+  path: '/$chapter',
+  getParentRoute: () => LibraryWorkRoute,
+} as any)
 const ApiPublicOgQIdRoute = ApiPublicOgQIdRouteImport.update({
   id: '/api/public/og/q/$id',
   path: '/api/public/og/q/$id',
@@ -136,21 +238,38 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/ask': typeof AskRoute
   '/coverage': typeof CoverageRoute
+  '/guides': typeof GuidesRouteWithChildren
   '/history': typeof HistoryRoute
+  '/lexicon': typeof LexiconRouteWithChildren
+  '/library': typeof LibraryRouteWithChildren
   '/memento-mori': typeof MementoMoriRoute
+  '/notebook': typeof NotebookRoute
   '/philosophers': typeof PhilosophersRouteWithChildren
+  '/practice': typeof PracticeRouteWithChildren
+  '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stoic-quotes': typeof StoicQuotesRoute
   '/themes': typeof ThemesRouteWithChildren
+  '/today': typeof TodayRoute
   '/what-is-stoicism': typeof WhatIsStoicismRoute
   '/wordsearch': typeof WordsearchRoute
   '/api/ask': typeof ApiAskRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/lexicon/$term': typeof LexiconTermRoute
+  '/library/$work': typeof LibraryWorkRouteWithChildren
   '/philosophers/$slug': typeof PhilosophersSlugRoute
+  '/practice/$exercise': typeof PracticeExerciseRoute
   '/q/$id': typeof QIdRoute
   '/themes/$slug': typeof ThemesSlugRoute
+  '/guides/': typeof GuidesIndexRoute
+  '/lexicon/': typeof LexiconIndexRoute
+  '/library/': typeof LibraryIndexRoute
   '/philosophers/': typeof PhilosophersIndexRoute
+  '/practice/': typeof PracticeIndexRoute
   '/themes/': typeof ThemesIndexRoute
   '/api/admin/seed-quotes': typeof ApiAdminSeedQuotesRoute
+  '/library/$work/$chapter': typeof LibraryWorkChapterRoute
+  '/library/$work/': typeof LibraryWorkIndexRoute
   '/api/public/og/q/$id': typeof ApiPublicOgQIdRoute
 }
 export interface FileRoutesByTo {
@@ -160,17 +279,29 @@ export interface FileRoutesByTo {
   '/coverage': typeof CoverageRoute
   '/history': typeof HistoryRoute
   '/memento-mori': typeof MementoMoriRoute
+  '/notebook': typeof NotebookRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stoic-quotes': typeof StoicQuotesRoute
+  '/today': typeof TodayRoute
   '/what-is-stoicism': typeof WhatIsStoicismRoute
   '/wordsearch': typeof WordsearchRoute
   '/api/ask': typeof ApiAskRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/lexicon/$term': typeof LexiconTermRoute
   '/philosophers/$slug': typeof PhilosophersSlugRoute
+  '/practice/$exercise': typeof PracticeExerciseRoute
   '/q/$id': typeof QIdRoute
   '/themes/$slug': typeof ThemesSlugRoute
+  '/guides': typeof GuidesIndexRoute
+  '/lexicon': typeof LexiconIndexRoute
+  '/library': typeof LibraryIndexRoute
   '/philosophers': typeof PhilosophersIndexRoute
+  '/practice': typeof PracticeIndexRoute
   '/themes': typeof ThemesIndexRoute
   '/api/admin/seed-quotes': typeof ApiAdminSeedQuotesRoute
+  '/library/$work/$chapter': typeof LibraryWorkChapterRoute
+  '/library/$work': typeof LibraryWorkIndexRoute
   '/api/public/og/q/$id': typeof ApiPublicOgQIdRoute
 }
 export interface FileRoutesById {
@@ -179,21 +310,38 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/ask': typeof AskRoute
   '/coverage': typeof CoverageRoute
+  '/guides': typeof GuidesRouteWithChildren
   '/history': typeof HistoryRoute
+  '/lexicon': typeof LexiconRouteWithChildren
+  '/library': typeof LibraryRouteWithChildren
   '/memento-mori': typeof MementoMoriRoute
+  '/notebook': typeof NotebookRoute
   '/philosophers': typeof PhilosophersRouteWithChildren
+  '/practice': typeof PracticeRouteWithChildren
+  '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stoic-quotes': typeof StoicQuotesRoute
   '/themes': typeof ThemesRouteWithChildren
+  '/today': typeof TodayRoute
   '/what-is-stoicism': typeof WhatIsStoicismRoute
   '/wordsearch': typeof WordsearchRoute
   '/api/ask': typeof ApiAskRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/lexicon/$term': typeof LexiconTermRoute
+  '/library/$work': typeof LibraryWorkRouteWithChildren
   '/philosophers/$slug': typeof PhilosophersSlugRoute
+  '/practice/$exercise': typeof PracticeExerciseRoute
   '/q/$id': typeof QIdRoute
   '/themes/$slug': typeof ThemesSlugRoute
+  '/guides/': typeof GuidesIndexRoute
+  '/lexicon/': typeof LexiconIndexRoute
+  '/library/': typeof LibraryIndexRoute
   '/philosophers/': typeof PhilosophersIndexRoute
+  '/practice/': typeof PracticeIndexRoute
   '/themes/': typeof ThemesIndexRoute
   '/api/admin/seed-quotes': typeof ApiAdminSeedQuotesRoute
+  '/library/$work/$chapter': typeof LibraryWorkChapterRoute
+  '/library/$work/': typeof LibraryWorkIndexRoute
   '/api/public/og/q/$id': typeof ApiPublicOgQIdRoute
 }
 export interface FileRouteTypes {
@@ -203,21 +351,38 @@ export interface FileRouteTypes {
     | '/about'
     | '/ask'
     | '/coverage'
+    | '/guides'
     | '/history'
+    | '/lexicon'
+    | '/library'
     | '/memento-mori'
+    | '/notebook'
     | '/philosophers'
+    | '/practice'
+    | '/rss.xml'
     | '/sitemap.xml'
     | '/stoic-quotes'
     | '/themes'
+    | '/today'
     | '/what-is-stoicism'
     | '/wordsearch'
     | '/api/ask'
+    | '/guides/$slug'
+    | '/lexicon/$term'
+    | '/library/$work'
     | '/philosophers/$slug'
+    | '/practice/$exercise'
     | '/q/$id'
     | '/themes/$slug'
+    | '/guides/'
+    | '/lexicon/'
+    | '/library/'
     | '/philosophers/'
+    | '/practice/'
     | '/themes/'
     | '/api/admin/seed-quotes'
+    | '/library/$work/$chapter'
+    | '/library/$work/'
     | '/api/public/og/q/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -227,17 +392,29 @@ export interface FileRouteTypes {
     | '/coverage'
     | '/history'
     | '/memento-mori'
+    | '/notebook'
+    | '/rss.xml'
     | '/sitemap.xml'
     | '/stoic-quotes'
+    | '/today'
     | '/what-is-stoicism'
     | '/wordsearch'
     | '/api/ask'
+    | '/guides/$slug'
+    | '/lexicon/$term'
     | '/philosophers/$slug'
+    | '/practice/$exercise'
     | '/q/$id'
     | '/themes/$slug'
+    | '/guides'
+    | '/lexicon'
+    | '/library'
     | '/philosophers'
+    | '/practice'
     | '/themes'
     | '/api/admin/seed-quotes'
+    | '/library/$work/$chapter'
+    | '/library/$work'
     | '/api/public/og/q/$id'
   id:
     | '__root__'
@@ -245,21 +422,38 @@ export interface FileRouteTypes {
     | '/about'
     | '/ask'
     | '/coverage'
+    | '/guides'
     | '/history'
+    | '/lexicon'
+    | '/library'
     | '/memento-mori'
+    | '/notebook'
     | '/philosophers'
+    | '/practice'
+    | '/rss.xml'
     | '/sitemap.xml'
     | '/stoic-quotes'
     | '/themes'
+    | '/today'
     | '/what-is-stoicism'
     | '/wordsearch'
     | '/api/ask'
+    | '/guides/$slug'
+    | '/lexicon/$term'
+    | '/library/$work'
     | '/philosophers/$slug'
+    | '/practice/$exercise'
     | '/q/$id'
     | '/themes/$slug'
+    | '/guides/'
+    | '/lexicon/'
+    | '/library/'
     | '/philosophers/'
+    | '/practice/'
     | '/themes/'
     | '/api/admin/seed-quotes'
+    | '/library/$work/$chapter'
+    | '/library/$work/'
     | '/api/public/og/q/$id'
   fileRoutesById: FileRoutesById
 }
@@ -268,12 +462,19 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AskRoute: typeof AskRoute
   CoverageRoute: typeof CoverageRoute
+  GuidesRoute: typeof GuidesRouteWithChildren
   HistoryRoute: typeof HistoryRoute
+  LexiconRoute: typeof LexiconRouteWithChildren
+  LibraryRoute: typeof LibraryRouteWithChildren
   MementoMoriRoute: typeof MementoMoriRoute
+  NotebookRoute: typeof NotebookRoute
   PhilosophersRoute: typeof PhilosophersRouteWithChildren
+  PracticeRoute: typeof PracticeRouteWithChildren
+  RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoicQuotesRoute: typeof StoicQuotesRoute
   ThemesRoute: typeof ThemesRouteWithChildren
+  TodayRoute: typeof TodayRoute
   WhatIsStoicismRoute: typeof WhatIsStoicismRoute
   WordsearchRoute: typeof WordsearchRoute
   ApiAskRoute: typeof ApiAskRoute
@@ -312,11 +513,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoverageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides': {
+      id: '/guides'
+      path: '/guides'
+      fullPath: '/guides'
+      preLoaderRoute: typeof GuidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/history': {
       id: '/history'
       path: '/history'
       fullPath: '/history'
       preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lexicon': {
+      id: '/lexicon'
+      path: '/lexicon'
+      fullPath: '/lexicon'
+      preLoaderRoute: typeof LexiconRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library': {
+      id: '/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof LibraryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/memento-mori': {
@@ -326,11 +548,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MementoMoriRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notebook': {
+      id: '/notebook'
+      path: '/notebook'
+      fullPath: '/notebook'
+      preLoaderRoute: typeof NotebookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/philosophers': {
       id: '/philosophers'
       path: '/philosophers'
       fullPath: '/philosophers'
       preLoaderRoute: typeof PhilosophersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practice': {
+      id: '/practice'
+      path: '/practice'
+      fullPath: '/practice'
+      preLoaderRoute: typeof PracticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rss.xml': {
+      id: '/rss.xml'
+      path: '/rss.xml'
+      fullPath: '/rss.xml'
+      preLoaderRoute: typeof RssDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -354,6 +597,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ThemesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/today': {
+      id: '/today'
+      path: '/today'
+      fullPath: '/today'
+      preLoaderRoute: typeof TodayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/what-is-stoicism': {
       id: '/what-is-stoicism'
       path: '/what-is-stoicism'
@@ -375,6 +625,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAskRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/': {
+      id: '/guides/'
+      path: '/'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof GuidesRoute
+    }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
+      parentRoute: typeof GuidesRoute
+    }
+    '/lexicon/': {
+      id: '/lexicon/'
+      path: '/'
+      fullPath: '/lexicon/'
+      preLoaderRoute: typeof LexiconIndexRouteImport
+      parentRoute: typeof LexiconRoute
+    }
+    '/lexicon/$term': {
+      id: '/lexicon/$term'
+      path: '/$term'
+      fullPath: '/lexicon/$term'
+      preLoaderRoute: typeof LexiconTermRouteImport
+      parentRoute: typeof LexiconRoute
+    }
+    '/library/': {
+      id: '/library/'
+      path: '/'
+      fullPath: '/library/'
+      preLoaderRoute: typeof LibraryIndexRouteImport
+      parentRoute: typeof LibraryRoute
+    }
+    '/library/$work': {
+      id: '/library/$work'
+      path: '/$work'
+      fullPath: '/library/$work'
+      preLoaderRoute: typeof LibraryWorkRouteImport
+      parentRoute: typeof LibraryRoute
+    }
     '/philosophers/': {
       id: '/philosophers/'
       path: '/'
@@ -388,6 +680,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/philosophers/$slug'
       preLoaderRoute: typeof PhilosophersSlugRouteImport
       parentRoute: typeof PhilosophersRoute
+    }
+    '/practice/': {
+      id: '/practice/'
+      path: '/'
+      fullPath: '/practice/'
+      preLoaderRoute: typeof PracticeIndexRouteImport
+      parentRoute: typeof PracticeRoute
+    }
+    '/practice/$exercise': {
+      id: '/practice/$exercise'
+      path: '/$exercise'
+      fullPath: '/practice/$exercise'
+      preLoaderRoute: typeof PracticeExerciseRouteImport
+      parentRoute: typeof PracticeRoute
     }
     '/q/$id': {
       id: '/q/$id'
@@ -417,6 +723,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminSeedQuotesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/library/$work/': {
+      id: '/library/$work/'
+      path: '/'
+      fullPath: '/library/$work/'
+      preLoaderRoute: typeof LibraryWorkIndexRouteImport
+      parentRoute: typeof LibraryWorkRoute
+    }
+    '/library/$work/$chapter': {
+      id: '/library/$work/$chapter'
+      path: '/$chapter'
+      fullPath: '/library/$work/$chapter'
+      preLoaderRoute: typeof LibraryWorkChapterRouteImport
+      parentRoute: typeof LibraryWorkRoute
+    }
     '/api/public/og/q/$id': {
       id: '/api/public/og/q/$id'
       path: '/api/public/og/q/$id'
@@ -426,6 +746,59 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface GuidesRouteChildren {
+  GuidesSlugRoute: typeof GuidesSlugRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
+}
+
+const GuidesRouteChildren: GuidesRouteChildren = {
+  GuidesSlugRoute: GuidesSlugRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
+}
+
+const GuidesRouteWithChildren =
+  GuidesRoute._addFileChildren(GuidesRouteChildren)
+
+interface LexiconRouteChildren {
+  LexiconTermRoute: typeof LexiconTermRoute
+  LexiconIndexRoute: typeof LexiconIndexRoute
+}
+
+const LexiconRouteChildren: LexiconRouteChildren = {
+  LexiconTermRoute: LexiconTermRoute,
+  LexiconIndexRoute: LexiconIndexRoute,
+}
+
+const LexiconRouteWithChildren =
+  LexiconRoute._addFileChildren(LexiconRouteChildren)
+
+interface LibraryWorkRouteChildren {
+  LibraryWorkChapterRoute: typeof LibraryWorkChapterRoute
+  LibraryWorkIndexRoute: typeof LibraryWorkIndexRoute
+}
+
+const LibraryWorkRouteChildren: LibraryWorkRouteChildren = {
+  LibraryWorkChapterRoute: LibraryWorkChapterRoute,
+  LibraryWorkIndexRoute: LibraryWorkIndexRoute,
+}
+
+const LibraryWorkRouteWithChildren = LibraryWorkRoute._addFileChildren(
+  LibraryWorkRouteChildren,
+)
+
+interface LibraryRouteChildren {
+  LibraryWorkRoute: typeof LibraryWorkRouteWithChildren
+  LibraryIndexRoute: typeof LibraryIndexRoute
+}
+
+const LibraryRouteChildren: LibraryRouteChildren = {
+  LibraryWorkRoute: LibraryWorkRouteWithChildren,
+  LibraryIndexRoute: LibraryIndexRoute,
+}
+
+const LibraryRouteWithChildren =
+  LibraryRoute._addFileChildren(LibraryRouteChildren)
 
 interface PhilosophersRouteChildren {
   PhilosophersSlugRoute: typeof PhilosophersSlugRoute
@@ -439,6 +812,20 @@ const PhilosophersRouteChildren: PhilosophersRouteChildren = {
 
 const PhilosophersRouteWithChildren = PhilosophersRoute._addFileChildren(
   PhilosophersRouteChildren,
+)
+
+interface PracticeRouteChildren {
+  PracticeExerciseRoute: typeof PracticeExerciseRoute
+  PracticeIndexRoute: typeof PracticeIndexRoute
+}
+
+const PracticeRouteChildren: PracticeRouteChildren = {
+  PracticeExerciseRoute: PracticeExerciseRoute,
+  PracticeIndexRoute: PracticeIndexRoute,
+}
+
+const PracticeRouteWithChildren = PracticeRoute._addFileChildren(
+  PracticeRouteChildren,
 )
 
 interface ThemesRouteChildren {
@@ -459,12 +846,19 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AskRoute: AskRoute,
   CoverageRoute: CoverageRoute,
+  GuidesRoute: GuidesRouteWithChildren,
   HistoryRoute: HistoryRoute,
+  LexiconRoute: LexiconRouteWithChildren,
+  LibraryRoute: LibraryRouteWithChildren,
   MementoMoriRoute: MementoMoriRoute,
+  NotebookRoute: NotebookRoute,
   PhilosophersRoute: PhilosophersRouteWithChildren,
+  PracticeRoute: PracticeRouteWithChildren,
+  RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoicQuotesRoute: StoicQuotesRoute,
   ThemesRoute: ThemesRouteWithChildren,
+  TodayRoute: TodayRoute,
   WhatIsStoicismRoute: WhatIsStoicismRoute,
   WordsearchRoute: WordsearchRoute,
   ApiAskRoute: ApiAskRoute,

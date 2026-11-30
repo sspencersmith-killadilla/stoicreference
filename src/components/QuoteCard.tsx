@@ -1,6 +1,9 @@
 import type { Quote } from "@/data/quotes";
 import { Link } from "@tanstack/react-router";
 import { ShareQuote } from "./ShareQuote";
+import { BookmarkButton } from "./reference/BookmarkButton";
+import { ReadAloud } from "./reference/ReadAloud";
+import { citedContext } from "@/lib/library";
 
 export function QuoteCard({
   quote,
@@ -15,6 +18,7 @@ export function QuoteCard({
 }) {
   const slug = authorSlug(quote.author);
   const source = `${quote.work}, ${quote.section}`;
+  const context = citedContext(quote);
   return (
     <figure className="group relative border border-border bg-paper p-8 md:p-12">
       <div className="absolute top-6 left-6 md:top-8 md:left-8 font-display text-2xl leading-none text-foreground/20 select-none transition-opacity group-hover:text-foreground/40">
@@ -50,6 +54,20 @@ export function QuoteCard({
             </>
           ) : null}
         </figcaption>
+      </div>
+      <div className="mt-4 pl-8 md:pl-10 flex flex-wrap items-center gap-3">
+        <BookmarkButton id={quote.id} />
+        <ReadAloud text={quote.text} />
+        {context && (
+          <Link
+            to="/library/$work/$chapter"
+            params={{ work: context.work, chapter: context.chapter }}
+            hash={context.paragraph ? `p-${context.paragraph}` : undefined}
+            className="text-xs text-muted-foreground underline decoration-border underline-offset-4"
+          >
+            Read cited chapter →
+          </Link>
+        )}
       </div>
       {footer ? (
         <div className="mt-6 pt-6 border-t border-border pl-8 md:pl-10">{footer}</div>

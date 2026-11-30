@@ -107,6 +107,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: "The Stoic Reference · Daily Passage",
+        href: "/rss.xml",
+      },
+      {
         rel: "stylesheet",
         href: appCss,
       },
@@ -232,6 +238,37 @@ function SiteHeader() {
           </Link>
         </nav>
       </div>
+      <nav aria-label="Study and practice" className="border-t border-border">
+        <div className="mx-auto max-w-6xl px-6 md:px-10 py-4 flex flex-wrap gap-x-7 gap-y-3 text-xs text-muted-foreground">
+          <Link to="/library" activeProps={{ className: "text-ink underline underline-offset-4" }}>
+            Library
+          </Link>
+          <Link to="/lexicon" activeProps={{ className: "text-ink underline underline-offset-4" }}>
+            Lexicon
+          </Link>
+          <Link to="/practice" activeProps={{ className: "text-ink underline underline-offset-4" }}>
+            Practice
+          </Link>
+          <Link to="/guides" activeProps={{ className: "text-ink underline underline-offset-4" }}>
+            Reading Paths
+          </Link>
+          <Link to="/today" activeProps={{ className: "text-ink underline underline-offset-4" }}>
+            Daily Reading
+          </Link>
+          <Link to="/notebook" activeProps={{ className: "text-ink underline underline-offset-4" }}>
+            Notebook
+          </Link>
+          <Link to="/philosophers" className="md:hidden">
+            Philosophers
+          </Link>
+          <Link to="/themes" className="md:hidden">
+            Themes
+          </Link>
+          <Link to="/history" className="md:hidden">
+            History
+          </Link>
+        </div>
+      </nav>
     </header>
   );
 }
@@ -241,6 +278,13 @@ function SiteFooter() {
     <footer className="border-t border-border mt-24">
       <div className="mx-auto max-w-6xl px-6 md:px-10 py-8 text-[11px] text-foreground/60 flex flex-col gap-4">
         <nav className="flex flex-wrap gap-x-6 gap-y-2 small-caps text-[10px]">
+          <Link to="/library">Library</Link>
+          <Link to="/lexicon">Lexicon</Link>
+          <Link to="/practice">Practice</Link>
+          <Link to="/guides">Reading Paths</Link>
+          <Link to="/today">Daily Reading</Link>
+          <Link to="/notebook">Notebook</Link>
+          <a href="/rss.xml">RSS</a>
           <Link
             to="/what-is-stoicism"
             className="text-foreground/70 hover:text-ink transition-colors"

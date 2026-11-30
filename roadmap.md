@@ -3,3 +3,9 @@
 - [x] Replace the missing favicon with the existing brand glyph and verify it in the browser.
 - [x] Add the MIT license, package declaration, and README license section.
 - [x] Apply the required package security update and verify the app still loads.
+- [x] Add a sourced canonical library and passage-to-context links (16 complete works; Musonius linked to the archival scan).
+- [x] Add a Stoic lexicon with definitions, distinctions, and source references.
+- [x] Add private morning, evening, control, adversity, and perspective exercises.
+- [x] Add a 14-day primer and situational reading paths with progress.
+- [x] Add daily passages, RSS, bookmarks, private notes, and browser read-aloud.
+- [x] Verify all five additions on desktop and mobile, including notebook export/import and 13 passing rule tests.
