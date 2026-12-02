@@ -7,6 +7,7 @@ import { LIBRARY } from "@/data/library-catalog";
 import { LEXICON } from "@/data/lexicon";
 import { EXERCISES } from "@/data/practice";
 import { GUIDES } from "@/data/guides";
+import { RECEPTION } from "@/data/reception";
 import { ANSWERS } from "@/data/answers";
 
 const BASE_URL = "https://askthestoics.org";
@@ -29,6 +30,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/sources", changefreq: "yearly", priority: "0.5" },
           { path: "/practice", priority: "0.8" },
           { path: "/guides", priority: "0.8" },
+          { path: "/reception", changefreq: "monthly", priority: "0.7" },
           { path: "/today", changefreq: "daily", priority: "0.8" },
           { path: "/what-is-stoicism", changefreq: "monthly", priority: "0.9" },
           { path: "/stoic-quotes", changefreq: "weekly", priority: "0.9" },
@@ -49,6 +51,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...LEXICON.map((t) => ({ path: `/lexicon/${t.slug}`, priority: "0.7" })),
           ...EXERCISES.map((e) => ({ path: `/practice/${e.slug}`, priority: "0.7" })),
           ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, priority: "0.7" })),
+          ...RECEPTION.map((r) => ({ path: `/reception/${r.slug}`, priority: "0.7" })),
           ...PHILOSOPHERS.map((p) => ({
             path: `/philosophers/${p.slug}`,
             changefreq: "monthly" as const,

@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { ReadAloud } from "@/components/reference/ReadAloud";
 import { BookmarkButton } from "@/components/reference/BookmarkButton";
 import { GreekTerm } from "@/components/reference/GreekTerm";
+import { ReferencedIn } from "@/components/reference/ReferencedIn";
+import { receptionFor } from "@/data/reception";
 import { Switch } from "@/components/ui/switch";
 import { annotateChapter } from "@/lib/greek-annotations";
 import { Minus, Plus, ArrowLeft, ArrowRight } from "lucide-react";
@@ -225,6 +227,7 @@ function ChapterReader() {
               </p>
             )}
           </section>
+          <ReferencedIn studies={receptionFor.chapter(work.slug, chapter.id)} />
         </article>
         <aside className="lg:border-l lg:border-border lg:pl-6">
           <div className="lg:sticky lg:top-8">

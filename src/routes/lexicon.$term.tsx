@@ -3,6 +3,8 @@ import { LEXICON } from "@/data/lexicon";
 import { ReferencePage, SourceLink } from "@/components/reference/ReferencePage";
 import { cardImageUrl } from "@/lib/share-cards";
 import { referenceHead } from "@/lib/reference-seo";
+import { ReferencedIn } from "@/components/reference/ReferencedIn";
+import { receptionFor } from "@/data/reception";
 export const Route = createFileRoute("/lexicon/$term")({
   loader: ({ params }) => {
     const concept = LEXICON.find((t) => t.slug === params.term);
@@ -64,6 +66,7 @@ function ConceptPage() {
             Definitions and examples are editorial summaries, not ancient quotations. Source
             chapters provide context rather than word-for-word definitions.
           </p>
+          <ReferencedIn studies={receptionFor.concept(t.slug)} />
         </article>
         <aside>
           <h2 className="small-caps text-[10px] mb-4">Primary-source reading</h2>

@@ -22,6 +22,7 @@ import { Route as MementoMoriRouteImport } from './routes/memento-mori'
 import { Route as NotebookRouteImport } from './routes/notebook'
 import { Route as PhilosophersRouteImport } from './routes/philosophers'
 import { Route as PracticeRouteImport } from './routes/practice'
+import { Route as ReceptionRouteImport } from './routes/reception'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SourcesRouteImport } from './routes/sources'
@@ -44,6 +45,8 @@ import { Route as PhilosophersSlugRouteImport } from './routes/philosophers.$slu
 import { Route as PracticeIndexRouteImport } from './routes/practice.index'
 import { Route as PracticeExerciseRouteImport } from './routes/practice.$exercise'
 import { Route as QIdRouteImport } from './routes/q.$id'
+import { Route as ReceptionIndexRouteImport } from './routes/reception.index'
+import { Route as ReceptionSlugRouteImport } from './routes/reception.$slug'
 import { Route as ThemesIndexRouteImport } from './routes/themes.index'
 import { Route as ThemesSlugRouteImport } from './routes/themes.$slug'
 import { Route as ApiAdminSeedQuotesRouteImport } from './routes/api/admin.seed-quotes'
@@ -115,6 +118,11 @@ const PhilosophersRoute = PhilosophersRouteImport.update({
 const PracticeRoute = PracticeRouteImport.update({
   id: '/practice',
   path: '/practice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReceptionRoute = ReceptionRouteImport.update({
+  id: '/reception',
+  path: '/reception',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
@@ -227,6 +235,16 @@ const QIdRoute = QIdRouteImport.update({
   path: '/q/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReceptionIndexRoute = ReceptionIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ReceptionRoute,
+} as any)
+const ReceptionSlugRoute = ReceptionSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ReceptionRoute,
+} as any)
 const ThemesIndexRoute = ThemesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -277,6 +295,7 @@ export interface FileRoutesByFullPath {
   '/notebook': typeof NotebookRoute
   '/philosophers': typeof PhilosophersRouteWithChildren
   '/practice': typeof PracticeRouteWithChildren
+  '/reception': typeof ReceptionRouteWithChildren
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sources': typeof SourcesRoute
@@ -293,6 +312,7 @@ export interface FileRoutesByFullPath {
   '/philosophers/$slug': typeof PhilosophersSlugRoute
   '/practice/$exercise': typeof PracticeExerciseRoute
   '/q/$id': typeof QIdRoute
+  '/reception/$slug': typeof ReceptionSlugRoute
   '/themes/$slug': typeof ThemesSlugRoute
   '/answers/': typeof AnswersIndexRoute
   '/guides/': typeof GuidesIndexRoute
@@ -300,6 +320,7 @@ export interface FileRoutesByFullPath {
   '/library/': typeof LibraryIndexRoute
   '/philosophers/': typeof PhilosophersIndexRoute
   '/practice/': typeof PracticeIndexRoute
+  '/reception/': typeof ReceptionIndexRoute
   '/themes/': typeof ThemesIndexRoute
   '/api/admin/seed-quotes': typeof ApiAdminSeedQuotesRoute
   '/library/$work/$chapter': typeof LibraryWorkChapterRoute
@@ -329,6 +350,7 @@ export interface FileRoutesByTo {
   '/philosophers/$slug': typeof PhilosophersSlugRoute
   '/practice/$exercise': typeof PracticeExerciseRoute
   '/q/$id': typeof QIdRoute
+  '/reception/$slug': typeof ReceptionSlugRoute
   '/themes/$slug': typeof ThemesSlugRoute
   '/answers': typeof AnswersIndexRoute
   '/guides': typeof GuidesIndexRoute
@@ -336,6 +358,7 @@ export interface FileRoutesByTo {
   '/library': typeof LibraryIndexRoute
   '/philosophers': typeof PhilosophersIndexRoute
   '/practice': typeof PracticeIndexRoute
+  '/reception': typeof ReceptionIndexRoute
   '/themes': typeof ThemesIndexRoute
   '/api/admin/seed-quotes': typeof ApiAdminSeedQuotesRoute
   '/library/$work/$chapter': typeof LibraryWorkChapterRoute
@@ -358,6 +381,7 @@ export interface FileRoutesById {
   '/notebook': typeof NotebookRoute
   '/philosophers': typeof PhilosophersRouteWithChildren
   '/practice': typeof PracticeRouteWithChildren
+  '/reception': typeof ReceptionRouteWithChildren
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sources': typeof SourcesRoute
@@ -374,6 +398,7 @@ export interface FileRoutesById {
   '/philosophers/$slug': typeof PhilosophersSlugRoute
   '/practice/$exercise': typeof PracticeExerciseRoute
   '/q/$id': typeof QIdRoute
+  '/reception/$slug': typeof ReceptionSlugRoute
   '/themes/$slug': typeof ThemesSlugRoute
   '/answers/': typeof AnswersIndexRoute
   '/guides/': typeof GuidesIndexRoute
@@ -381,6 +406,7 @@ export interface FileRoutesById {
   '/library/': typeof LibraryIndexRoute
   '/philosophers/': typeof PhilosophersIndexRoute
   '/practice/': typeof PracticeIndexRoute
+  '/reception/': typeof ReceptionIndexRoute
   '/themes/': typeof ThemesIndexRoute
   '/api/admin/seed-quotes': typeof ApiAdminSeedQuotesRoute
   '/library/$work/$chapter': typeof LibraryWorkChapterRoute
@@ -404,6 +430,7 @@ export interface FileRouteTypes {
     | '/notebook'
     | '/philosophers'
     | '/practice'
+    | '/reception'
     | '/rss.xml'
     | '/sitemap.xml'
     | '/sources'
@@ -420,6 +447,7 @@ export interface FileRouteTypes {
     | '/philosophers/$slug'
     | '/practice/$exercise'
     | '/q/$id'
+    | '/reception/$slug'
     | '/themes/$slug'
     | '/answers/'
     | '/guides/'
@@ -427,6 +455,7 @@ export interface FileRouteTypes {
     | '/library/'
     | '/philosophers/'
     | '/practice/'
+    | '/reception/'
     | '/themes/'
     | '/api/admin/seed-quotes'
     | '/library/$work/$chapter'
@@ -456,6 +485,7 @@ export interface FileRouteTypes {
     | '/philosophers/$slug'
     | '/practice/$exercise'
     | '/q/$id'
+    | '/reception/$slug'
     | '/themes/$slug'
     | '/answers'
     | '/guides'
@@ -463,6 +493,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/philosophers'
     | '/practice'
+    | '/reception'
     | '/themes'
     | '/api/admin/seed-quotes'
     | '/library/$work/$chapter'
@@ -484,6 +515,7 @@ export interface FileRouteTypes {
     | '/notebook'
     | '/philosophers'
     | '/practice'
+    | '/reception'
     | '/rss.xml'
     | '/sitemap.xml'
     | '/sources'
@@ -500,6 +532,7 @@ export interface FileRouteTypes {
     | '/philosophers/$slug'
     | '/practice/$exercise'
     | '/q/$id'
+    | '/reception/$slug'
     | '/themes/$slug'
     | '/answers/'
     | '/guides/'
@@ -507,6 +540,7 @@ export interface FileRouteTypes {
     | '/library/'
     | '/philosophers/'
     | '/practice/'
+    | '/reception/'
     | '/themes/'
     | '/api/admin/seed-quotes'
     | '/library/$work/$chapter'
@@ -529,6 +563,7 @@ export interface RootRouteChildren {
   NotebookRoute: typeof NotebookRoute
   PhilosophersRoute: typeof PhilosophersRouteWithChildren
   PracticeRoute: typeof PracticeRouteWithChildren
+  ReceptionRoute: typeof ReceptionRouteWithChildren
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SourcesRoute: typeof SourcesRoute
@@ -635,6 +670,13 @@ declare module '@tanstack/react-router' {
       path: '/practice'
       fullPath: '/practice'
       preLoaderRoute: typeof PracticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reception': {
+      id: '/reception'
+      path: '/reception'
+      fullPath: '/reception'
+      preLoaderRoute: typeof ReceptionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rss.xml': {
@@ -791,6 +833,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reception/': {
+      id: '/reception/'
+      path: '/'
+      fullPath: '/reception/'
+      preLoaderRoute: typeof ReceptionIndexRouteImport
+      parentRoute: typeof ReceptionRoute
+    }
+    '/reception/$slug': {
+      id: '/reception/$slug'
+      path: '/$slug'
+      fullPath: '/reception/$slug'
+      preLoaderRoute: typeof ReceptionSlugRouteImport
+      parentRoute: typeof ReceptionRoute
+    }
     '/themes/': {
       id: '/themes/'
       path: '/'
@@ -937,6 +993,20 @@ const PracticeRouteWithChildren = PracticeRoute._addFileChildren(
   PracticeRouteChildren,
 )
 
+interface ReceptionRouteChildren {
+  ReceptionSlugRoute: typeof ReceptionSlugRoute
+  ReceptionIndexRoute: typeof ReceptionIndexRoute
+}
+
+const ReceptionRouteChildren: ReceptionRouteChildren = {
+  ReceptionSlugRoute: ReceptionSlugRoute,
+  ReceptionIndexRoute: ReceptionIndexRoute,
+}
+
+const ReceptionRouteWithChildren = ReceptionRoute._addFileChildren(
+  ReceptionRouteChildren,
+)
+
 interface ThemesRouteChildren {
   ThemesSlugRoute: typeof ThemesSlugRoute
   ThemesIndexRoute: typeof ThemesIndexRoute
@@ -964,6 +1034,7 @@ const rootRouteChildren: RootRouteChildren = {
   NotebookRoute: NotebookRoute,
   PhilosophersRoute: PhilosophersRouteWithChildren,
   PracticeRoute: PracticeRouteWithChildren,
+  ReceptionRoute: ReceptionRouteWithChildren,
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SourcesRoute: SourcesRoute,

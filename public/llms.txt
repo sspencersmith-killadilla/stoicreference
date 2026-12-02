@@ -13,6 +13,7 @@ Every quotation names its author, work, section and public-domain translator, an
 - [Lexicon](/lexicon): Definitions of Stoic terms.
 - [Library](/library): Complete public-domain Stoic texts.
 - [Reading paths](/guides): Structured reading plans.
+- [Classical Reception & Modern Media](/reception): Case studies of Stoicism in literature, film and history (A Man in Full, James Stockdale, Gladiator), read against the primary texts.
 - [Practice](/practice): Daily Stoic exercises.
 - [Sources & methods](/sources): Translations used and how citations work.
 

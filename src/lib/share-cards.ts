@@ -3,11 +3,12 @@ import { THEMES } from "@/data/themes";
 import { PHILOSOPHERS } from "@/data/philosophers";
 import { LEXICON } from "@/data/lexicon";
 import { GUIDES } from "@/data/guides";
+import { RECEPTION } from "@/data/reception";
 import { dailyPassage, validDate } from "@/lib/daily";
 
 export const SITE = "https://askthestoics.org";
 
-export type CardKind = "today" | "answer" | "theme" | "philosopher" | "lexicon" | "guide";
+export type CardKind = "today" | "answer" | "theme" | "philosopher" | "lexicon" | "guide" | "reception";
 
 export type CardContent = {
   kicker: string;
@@ -67,6 +68,12 @@ export function resolveCard(kind: string, slug: string): CardContent | null {
       const g = GUIDES.find((x) => x.slug === slug);
       return g
         ? { kicker: "Reading path", title: g.title, body: clip(g.description, 240), footer: `${g.steps.length} guided readings` }
+        : null;
+    }
+    case "reception": {
+      const r = RECEPTION.find((x) => x.slug === slug);
+      return r
+        ? { kicker: `Classical Reception · ${r.medium}, ${r.year}`, title: r.title, body: clip(r.summary, 260), footer: "Read against the primary Stoic texts" }
         : null;
     }
     default:

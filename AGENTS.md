@@ -22,3 +22,4 @@
 - Shareable quote images are drawn client-side on canvas (src/lib/quote-image.ts); no server work or storage per share.
 - Substack has no public share-intent URL: the Substack button copies a ready note and opens Substack Notes.
 - Keep Greek reading annotations in a browser-safe, chapter-scoped concept registry, separate from canonical text; opt-in popovers mark at most five distinct concepts once per chapter and identify conceptual rather than word-aligned equivalence to avoid false translation claims and reader clutter.
+- Reception case studies live in src/data/reception.ts; parallels are verbatim library excerpts with paragraph anchors (enforced by test), and library/lexicon "Referenced in" drawers derive from that data so no reverse links are hand-maintained.

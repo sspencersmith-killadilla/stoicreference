@@ -286,6 +286,9 @@ function SiteFooter() {
           <Link to="/guides">Reading Paths</Link>
           <Link to="/today">Daily Reading</Link>
           <Link to="/notebook">Notebook</Link>
+          <Link to="/reception" className="text-foreground/70 hover:text-ink transition-colors">
+            Classical Reception
+          </Link>
           <a href="/rss.xml">RSS</a>
           <Link
             to="/what-is-stoicism"
