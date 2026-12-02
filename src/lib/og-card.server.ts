@@ -59,8 +59,7 @@ function cardTree(c: CardContent): ReactNode {
 export async function renderCard(c: CardContent, request: Request): Promise<Response> {
   try {
     // Hidden from Vite's SSR scanner; workers-og's wasm only loads on the production worker.
-    const pkg = "workers-og";
-    const { ImageResponse } = await import(/* @vite-ignore */ pkg);
+    const { ImageResponse } = await import("workers-og");
     return new ImageResponse(cardTree(c), {
       width: 1200,
       height: 630,
