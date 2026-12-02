@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { LEXICON } from "@/data/lexicon";
 import { ReferencePage, SourceLink } from "@/components/reference/ReferencePage";
+import { cardImageUrl } from "@/lib/share-cards";
 import { referenceHead } from "@/lib/reference-seo";
 export const Route = createFileRoute("/lexicon/$term")({
   loader: ({ params }) => {
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/lexicon/$term")({
       loaderData?.definition ?? "Explore the Stoic lexicon.",
       `/lexicon/${loaderData?.slug ?? ""}`,
       "article",
+      loaderData ? cardImageUrl("lexicon", loaderData.slug) : undefined,
     ),
     scripts: loaderData
       ? [

@@ -18,3 +18,6 @@
 - Link quote citations to available edition chapters, labeling them as cited context rather than asserting exact wording across translations.
 - Present lost-Stoic volumes (Zeno, Cleanthes, Chrysippus, Panaetius, Posidonius) as ancient testimony in a later author's words, with the reporting author and translator credited; no complete works survive.
 - Each /answers page opens with a self-contained quotable summary and pulls supporting quotes from the shared corpus by theme; this keeps AI-citable answers sourced without hand-maintained quote IDs.
+- Page link-preview images come from one data-driven route (/api/public/og/$kind/$slug) resolved by src/lib/share-cards.ts, so preview text cannot be forged via query strings and new page types need only a resolver case.
+- Shareable quote images are drawn client-side on canvas (src/lib/quote-image.ts); no server work or storage per share.
+- Substack has no public share-intent URL: the Substack button copies a ready note and opens Substack Notes.

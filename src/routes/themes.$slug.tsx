@@ -1,3 +1,6 @@
+import { cardImageUrl } from "@/lib/share-cards";
+import { shareImageMeta } from "@/lib/reference-seo";
+import { ShareBar } from "@/components/share/ShareBar";
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { getTheme, quotesForTheme, type Theme } from "@/data/themes";
 import { QuoteCard } from "@/components/QuoteCard";
@@ -22,7 +25,7 @@ export const Route = createFileRoute("/themes/$slug")({
         { property: "og:description", content: desc },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
-        { name: "twitter:card", content: "summary" },
+        ...shareImageMeta(cardImageUrl("theme", params.slug), `Stoicism on ${t.title}`),
         { name: "twitter:title", content: `Stoicism on ${t.title}` },
         { name: "twitter:description", content: desc },
       ],
@@ -74,6 +77,11 @@ function ThemePage() {
       <p className="mt-6 text-lg leading-relaxed font-serif text-foreground/90">
         {theme.description}
       </p>
+      <ShareBar
+        title={`Stoicism on ${theme.title}`}
+        text={`What the Stoics taught about ${theme.title.toLowerCase()}`}
+        path={`/themes/${theme.slug}`}
+      />
       <section className="mt-12 space-y-10">
         {quotes.length === 0 ? (
           <p className="text-muted-foreground">No passages curated yet for this theme.</p>

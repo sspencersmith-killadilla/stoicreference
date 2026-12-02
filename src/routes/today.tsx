@@ -1,6 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { dailyPassage, dailyPrompt, utcDate, validDate, shiftDate } from "@/lib/daily";
+import { cardImageUrl } from "@/lib/share-cards";
+import { ShareBar } from "@/components/share/ShareBar";
 import { referenceHead } from "@/lib/reference-seo";
 import { ReferencePage, SourceLink } from "@/components/reference/ReferencePage";
 import { BookmarkButton } from "@/components/reference/BookmarkButton";
@@ -22,6 +24,7 @@ export const Route = createFileRoute("/today")({
       "A verified public-domain Stoic passage, its source context, and a daily reflection prompt.",
       loaderData ? `/today?date=${loaderData.date}` : "/today",
       "article",
+      cardImageUrl("today", loaderData?.date ?? utcDate()),
     ),
     links: [
       {
@@ -128,6 +131,12 @@ function TodayPage() {
               <BookmarkButton id={passage.id} />
               <ReadAloud text={passage.text} />
             </div>
+            <ShareBar
+              title={`The Daily Reading · ${date}`}
+              text={`"${passage.text}"\n— ${passage.author}, ${passage.work} ${passage.section}`}
+              path={`/today?date=${date}`}
+              image={{ text: passage.text, author: passage.author, source: `${passage.work} · ${passage.section}` }}
+            />
           </figure>
         </article>
         <aside className="lg:border-l lg:border-border lg:pl-8">

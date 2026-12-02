@@ -1,3 +1,6 @@
+import { cardImageUrl } from "@/lib/share-cards";
+import { shareImageMeta } from "@/lib/reference-seo";
+import { ShareBar } from "@/components/share/ShareBar";
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { getPhilosopher, quotesByAuthor, type Philosopher } from "@/data/philosophers";
 import type { Quote } from "@/data/quotes";
@@ -38,7 +41,7 @@ export const Route = createFileRoute("/philosophers/$slug")({
         { property: "og:description", content: desc },
         { property: "og:type", content: "profile" },
         { property: "og:url", content: url },
-        { name: "twitter:card", content: "summary" },
+        ...shareImageMeta(cardImageUrl("philosopher", params.slug), p.name),
         { name: "twitter:title", content: `${p.name} — Stoic Philosopher` },
         { name: "twitter:description", content: desc },
       ],
@@ -104,6 +107,11 @@ function PhilosopherPage() {
       <p className="mt-6 text-lg leading-relaxed font-serif text-foreground/90">
         {philosopher.bio}
       </p>
+      <ShareBar
+        title={`${philosopher.name} — Stoic philosopher`}
+        text={`${philosopher.name}: life, works and quotations`}
+        path={`/philosophers/${philosopher.slug}`}
+      />
 
       <section className="mt-10">
         <h2 className="font-serif text-xl mb-3">Key works</h2>

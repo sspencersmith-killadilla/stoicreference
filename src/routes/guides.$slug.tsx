@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { GUIDES } from "@/data/guides";
 import { ReferencePage, SourceLink } from "@/components/reference/ReferencePage";
+import { cardImageUrl } from "@/lib/share-cards";
 import { referenceHead } from "@/lib/reference-seo";
 import { useNotebook } from "@/lib/notebook";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/guides/$slug")({
       loaderData?.description ?? "Explore guided Stoic reading.",
       `/guides/${loaderData?.slug ?? ""}`,
       "article",
+      loaderData ? cardImageUrl("guide", loaderData.slug) : undefined,
     ),
   component: GuidePage,
 });

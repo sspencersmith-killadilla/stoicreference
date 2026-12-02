@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { loadWork } from "@/lib/library";
 import { QUOTES } from "@/data/quotes";
 import { citedContext } from "@/lib/library";
+import { SelectionShare } from "@/components/share/SelectionShare";
 import { referenceHead } from "@/lib/reference-seo";
 import { useNotebook } from "@/lib/notebook";
 import { Button } from "@/components/ui/button";
@@ -126,6 +127,12 @@ function ChapterReader() {
               Source edition ↗
             </a>
           </div>
+          <p className="text-xs text-muted-foreground mb-4">Tip: highlight any passage to share or quote it with its citation.</p>
+          <SelectionShare
+            author={work.author}
+            citation={`${work.title} · ${chapter.title}${work.translator ? `, trans. ${work.translator}` : ""}`}
+            path={`/library/${work.slug}/${chapter.id}`}
+          >
           <div className={`font-serif leading-[1.9] ${["text-base", "text-lg", "text-xl"][size]}`}>
             {chapter.paragraphs.map((p, i) => (
               <div
@@ -149,6 +156,7 @@ function ChapterReader() {
               </div>
             ))}
           </div>
+          </SelectionShare>
           <nav className="border-y border-border mt-10 py-6 flex justify-between gap-4 text-sm">
             {previous ? (
               <Link

@@ -3,6 +3,8 @@ import { ANSWERS, getAnswer } from "@/data/answers";
 import { LEXICON } from "@/data/lexicon";
 import { getTheme } from "@/data/themes";
 import { ReferencePage } from "@/components/reference/ReferencePage";
+import { cardImageUrl } from "@/lib/share-cards";
+import { ShareBar } from "@/components/share/ShareBar";
 import { referenceHead } from "@/lib/reference-seo";
 import { supportingQuotes } from "@/lib/answers";
 
@@ -24,7 +26,7 @@ export const Route = createFileRoute("/answers/$slug")({
     const { answer, quotes } = loaderData;
     const url = `${BASE}/answers/${answer.slug}`;
     return {
-      ...referenceHead(answer.question, answer.answer, `/answers/${answer.slug}`, "article"),
+      ...referenceHead(answer.question, answer.answer, `/answers/${answer.slug}`, "article", cardImageUrl("answer", answer.slug)),
       scripts: [
         {
           type: "application/ld+json",
@@ -93,6 +95,11 @@ function AnswerPage() {
           <section aria-labelledby="short-answer" className="border-l-2 border-ink pl-5">
             <h2 id="short-answer" className="small-caps text-[10px] mb-3">The short answer</h2>
             <p className="text-lg">{answer.answer}</p>
+            <ShareBar
+              title={answer.question}
+              text={`${answer.question}\n\n${answer.answer}`}
+              path={`/answers/${answer.slug}`}
+            />
           </section>
           <section className="space-y-4">
             <h2 className="font-display text-2xl">In more detail</h2>

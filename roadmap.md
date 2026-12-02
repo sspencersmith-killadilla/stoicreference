@@ -9,3 +9,4 @@
 - [x] Add a 14-day primer and situational reading paths with progress.
 - [x] Add daily passages, RSS, bookmarks, private notes, and browser read-aloud.
 - [x] Verify all five additions on desktop and mobile, including notebook export/import and 13 passing rule tests.
+- [x] Social sharing: preview images for daily/answer/theme/philosopher/lexicon/guide pages, share bars with Threads/Bluesky/WhatsApp/Substack, square & story image cards, highlight-to-share in the library.

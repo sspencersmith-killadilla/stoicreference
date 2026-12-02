@@ -49,6 +49,7 @@ import { Route as ThemesSlugRouteImport } from './routes/themes.$slug'
 import { Route as ApiAdminSeedQuotesRouteImport } from './routes/api/admin.seed-quotes'
 import { Route as LibraryWorkIndexRouteImport } from './routes/library.$work.index'
 import { Route as LibraryWorkChapterRouteImport } from './routes/library.$work.$chapter'
+import { Route as ApiPublicOgKindSlugRouteImport } from './routes/api/public/og/$kind.$slug'
 import { Route as ApiPublicOgQIdRouteImport } from './routes/api/public/og/q.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -251,6 +252,11 @@ const LibraryWorkChapterRoute = LibraryWorkChapterRouteImport.update({
   path: '/$chapter',
   getParentRoute: () => LibraryWorkRoute,
 } as any)
+const ApiPublicOgKindSlugRoute = ApiPublicOgKindSlugRouteImport.update({
+  id: '/api/public/og/$kind/$slug',
+  path: '/api/public/og/$kind/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicOgQIdRoute = ApiPublicOgQIdRouteImport.update({
   id: '/api/public/og/q/$id',
   path: '/api/public/og/q/$id',
@@ -298,6 +304,7 @@ export interface FileRoutesByFullPath {
   '/api/admin/seed-quotes': typeof ApiAdminSeedQuotesRoute
   '/library/$work/$chapter': typeof LibraryWorkChapterRoute
   '/library/$work/': typeof LibraryWorkIndexRoute
+  '/api/public/og/$kind/$slug': typeof ApiPublicOgKindSlugRoute
   '/api/public/og/q/$id': typeof ApiPublicOgQIdRoute
 }
 export interface FileRoutesByTo {
@@ -333,6 +340,7 @@ export interface FileRoutesByTo {
   '/api/admin/seed-quotes': typeof ApiAdminSeedQuotesRoute
   '/library/$work/$chapter': typeof LibraryWorkChapterRoute
   '/library/$work': typeof LibraryWorkIndexRoute
+  '/api/public/og/$kind/$slug': typeof ApiPublicOgKindSlugRoute
   '/api/public/og/q/$id': typeof ApiPublicOgQIdRoute
 }
 export interface FileRoutesById {
@@ -377,6 +385,7 @@ export interface FileRoutesById {
   '/api/admin/seed-quotes': typeof ApiAdminSeedQuotesRoute
   '/library/$work/$chapter': typeof LibraryWorkChapterRoute
   '/library/$work/': typeof LibraryWorkIndexRoute
+  '/api/public/og/$kind/$slug': typeof ApiPublicOgKindSlugRoute
   '/api/public/og/q/$id': typeof ApiPublicOgQIdRoute
 }
 export interface FileRouteTypes {
@@ -422,6 +431,7 @@ export interface FileRouteTypes {
     | '/api/admin/seed-quotes'
     | '/library/$work/$chapter'
     | '/library/$work/'
+    | '/api/public/og/$kind/$slug'
     | '/api/public/og/q/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -457,6 +467,7 @@ export interface FileRouteTypes {
     | '/api/admin/seed-quotes'
     | '/library/$work/$chapter'
     | '/library/$work'
+    | '/api/public/og/$kind/$slug'
     | '/api/public/og/q/$id'
   id:
     | '__root__'
@@ -500,6 +511,7 @@ export interface FileRouteTypes {
     | '/api/admin/seed-quotes'
     | '/library/$work/$chapter'
     | '/library/$work/'
+    | '/api/public/og/$kind/$slug'
     | '/api/public/og/q/$id'
   fileRoutesById: FileRoutesById
 }
@@ -528,6 +540,7 @@ export interface RootRouteChildren {
   ApiAskRoute: typeof ApiAskRoute
   QIdRoute: typeof QIdRoute
   ApiAdminSeedQuotesRoute: typeof ApiAdminSeedQuotesRoute
+  ApiPublicOgKindSlugRoute: typeof ApiPublicOgKindSlugRoute
   ApiPublicOgQIdRoute: typeof ApiPublicOgQIdRoute
 }
 
@@ -813,6 +826,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibraryWorkChapterRouteImport
       parentRoute: typeof LibraryWorkRoute
     }
+    '/api/public/og/$kind/$slug': {
+      id: '/api/public/og/$kind/$slug'
+      path: '/api/public/og/$kind/$slug'
+      fullPath: '/api/public/og/$kind/$slug'
+      preLoaderRoute: typeof ApiPublicOgKindSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/og/q/$id': {
       id: '/api/public/og/q/$id'
       path: '/api/public/og/q/$id'
@@ -955,6 +975,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAskRoute: ApiAskRoute,
   QIdRoute: QIdRoute,
   ApiAdminSeedQuotesRoute: ApiAdminSeedQuotesRoute,
+  ApiPublicOgKindSlugRoute: ApiPublicOgKindSlugRoute,
   ApiPublicOgQIdRoute: ApiPublicOgQIdRoute,
 }
 export const routeTree = rootRouteImport
