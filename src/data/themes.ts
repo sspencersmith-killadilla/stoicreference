@@ -97,6 +97,111 @@ export const THEMES: Theme[] = [
       "The Stoic makes friends carefully, keeps them faithfully, and never mistakes them for possessions. A friend is another self, chosen and cherished.",
     tags: ["friendship", "others"],
   },
+  {
+    slug: "action",
+    title: "Action & Practice",
+    description:
+      "Philosophy proves itself in deeds, not words. The Stoics judge a person by what they do when the book is closed.",
+    tags: ["action"],
+  },
+  {
+    slug: "character",
+    title: "Character & Integrity",
+    description:
+      "Who you are when no one is watching. The Stoics guard their ruling faculty and refuse to sell their self-respect at any price.",
+    tags: ["character"],
+  },
+  {
+    slug: "tranquility",
+    title: "Tranquility & Peace of Mind",
+    description:
+      "A calm that does not depend on calm circumstances. Peace of mind follows from wanting rightly and judging clearly.",
+    tags: ["tranquility", "contentment"],
+  },
+  {
+    slug: "nature",
+    title: "Living in Accord with Nature",
+    description:
+      "The Stoic goal in a phrase: live in agreement with nature — your own rational nature and the order of the whole.",
+    tags: ["nature"],
+  },
+  {
+    slug: "perception",
+    title: "Perception & Judgment",
+    description:
+      "We are disturbed not by things but by our judgments about them. Examine each impression before you give it your assent.",
+    tags: ["perception"],
+  },
+  {
+    slug: "philosophy",
+    title: "Philosophy as a Way of Life",
+    description:
+      "For the Stoics philosophy is medicine for the soul and daily training, not a subject to be admired from a distance.",
+    tags: ["philosophy"],
+  },
+  {
+    slug: "inner-citadel",
+    title: "The Inner Citadel",
+    description:
+      "There is no retreat quieter than your own mind. Withdraw into it often, renew yourself, and return to your work.",
+    tags: ["inner-life"],
+  },
+  {
+    slug: "duty",
+    title: "Duty & Social Roles",
+    description:
+      "Appropriate actions — kathēkonta — follow from our roles as children, parents, friends and citizens. Know your roles and fill them well.",
+    tags: ["duty"],
+  },
+  {
+    slug: "present",
+    title: "The Present Moment",
+    description:
+      "The present is the only time we possess. Attend to what is before you, and let go of what is past or not yet here.",
+    tags: ["present"],
+  },
+  {
+    slug: "preparation",
+    title: "Mental Training & Preparation",
+    description:
+      "Rehearse hardship before it comes, practise discomfort on purpose, and the blow lands softer when it falls.",
+    tags: ["preparation"],
+  },
+  {
+    slug: "cosmopolitanism",
+    title: "Cosmopolitanism & World Citizenship",
+    description:
+      "Every human being is a fellow citizen of the world city. Hierocles asks us to draw the outer circles of humanity ever closer to the centre.",
+    tags: ["cosmopolitanism", "equality"],
+  },
+  {
+    slug: "freedom",
+    title: "Freedom & Autonomy",
+    description:
+      "No one is free who is a slave to the body, to fortune or to desire. Stoic freedom is the independence of a mind that wants only what is its own.",
+    tags: ["freedom"],
+  },
+  {
+    slug: "justice",
+    title: "Justice & Fellowship",
+    description:
+      "Justice binds human society together. Harm no one, serve the common good, and keep faith even with those who wrong you.",
+    tags: ["justice"],
+  },
+  {
+    slug: "gratitude",
+    title: "Gratitude & Reverence",
+    description:
+      "Give thanks for teachers, for kindness received, for the order of the world itself. Seneca devotes a whole treatise to giving and receiving well.",
+    tags: ["gratitude"],
+  },
+  {
+    slug: "reason",
+    title: "Reason & Wisdom",
+    description:
+      "Reason is what makes us human and what we share with the divine. Wisdom is knowing what is good, bad and neither — and acting on it.",
+    tags: ["reason", "wisdom"],
+  },
 ];
 
 export function getTheme(slug: string) {

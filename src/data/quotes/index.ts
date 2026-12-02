@@ -19,6 +19,8 @@ export type Quote = {
   section: string;
   translator?: string;
   themes: string[];
+  /** Exact library chapter this passage was drawn from, when known. */
+  source?: { work: string; chapter: string };
 };
 
 import { MARCUS_QUOTES } from "./marcus";
@@ -31,6 +33,7 @@ import { EARLY_STOICS_QUOTES } from "./early-stoics";
 import { OTHER_SOURCE_QUOTES } from "./other-sources";
 import { PASS_C_QUOTES } from "./pass-c";
 import { PASS_D_QUOTES } from "./pass-d";
+import { PASS_E_QUOTES } from "./pass-e";
 
 export const QUOTES: Quote[] = [
   ...MARCUS_QUOTES,
@@ -43,4 +46,5 @@ export const QUOTES: Quote[] = [
   ...OTHER_SOURCE_QUOTES,
   ...PASS_C_QUOTES,
   ...PASS_D_QUOTES,
+  ...PASS_E_QUOTES,
 ];

@@ -18,6 +18,12 @@ export async function loadWork(slug: string): Promise<LibraryWork | undefined> {
 export function citedContext(
   quote: Quote,
 ): { work: string; chapter: string; paragraph?: number } | undefined {
+  if (quote.source) {
+    const { work, chapter } = quote.source;
+    if (LIBRARY.find((w) => w.slug === work)?.chapters.some((c) => c.id === chapter)) {
+      return { work, chapter };
+    }
+  }
   const names: Record<string, string> = {
     Meditations: "meditations",
     Discourses: "discourses",

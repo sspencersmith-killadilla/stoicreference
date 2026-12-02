@@ -120,3 +120,17 @@ describe("private notebook data", () => {
     ).toEqual({ ...emptyNotebook(), saved: ["ma-2-1"], completed: ["beginner:0"] });
   });
 });
+
+describe("themes", () => {
+  it("has 28 themes, each backed by at least 20 passages", async () => {
+    const { THEMES, quotesForTheme } = await import("@/data/themes");
+    expect(THEMES).toHaveLength(28);
+    for (const t of THEMES) expect(quotesForTheme(t).length).toBeGreaterThanOrEqual(20);
+  });
+  it("links library-drawn passages to their exact chapter", async () => {
+    const { QUOTES } = await import("@/data/quotes");
+    const sourced = QUOTES.filter((q) => q.source);
+    expect(sourced.length).toBeGreaterThan(0);
+    for (const q of sourced) expect(citedContext(q)).toEqual(q.source);
+  });
+});

@@ -135,6 +135,21 @@ Every quotation names its author, work, section and public-domain translator, an
 - [Grief & Loss](/themes/grief)
 - [Courage](/themes/courage)
 - [Friendship](/themes/friendship)
+- [Action & Practice](/themes/action)
+- [Character & Integrity](/themes/character)
+- [Tranquility & Peace of Mind](/themes/tranquility)
+- [Living in Accord with Nature](/themes/nature)
+- [Perception & Judgment](/themes/perception)
+- [Philosophy as a Way of Life](/themes/philosophy)
+- [The Inner Citadel](/themes/inner-citadel)
+- [Duty & Social Roles](/themes/duty)
+- [The Present Moment](/themes/present)
+- [Mental Training & Preparation](/themes/preparation)
+- [Cosmopolitanism & World Citizenship](/themes/cosmopolitanism)
+- [Freedom & Autonomy](/themes/freedom)
+- [Justice & Fellowship](/themes/justice)
+- [Gratitude & Reverence](/themes/gratitude)
+- [Reason & Wisdom](/themes/reason)
 
 ## Optional
 
