@@ -21,3 +21,4 @@
 - Page link-preview images come from one data-driven route (/api/public/og/$kind/$slug) resolved by src/lib/share-cards.ts, so preview text cannot be forged via query strings and new page types need only a resolver case.
 - Shareable quote images are drawn client-side on canvas (src/lib/quote-image.ts); no server work or storage per share.
 - Substack has no public share-intent URL: the Substack button copies a ready note and opens Substack Notes.
+- Keep Greek reading annotations in a browser-safe, chapter-scoped concept registry, separate from canonical text; opt-in popovers mark at most five distinct concepts once per chapter and identify conceptual rather than word-aligned equivalence to avoid false translation claims and reader clutter.

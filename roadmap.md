@@ -1,5 +1,7 @@
 # Tasks
 
+- [x] Add optional bilingual Greek annotations to the library, with concise definitions and cited context; verified unchanged edition text, 21 passing tests, and desktop/mobile reading.
+
 - [x] Replace the missing favicon with the existing brand glyph and verify it in the browser.
 - [x] Add the MIT license, package declaration, and README license section.
 - [x] Apply the required package security update and verify the app still loads.

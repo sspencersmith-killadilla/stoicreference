@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { loadWork } from "@/lib/library";
 import { QUOTES } from "@/data/quotes";
 import { citedContext } from "@/lib/library";
@@ -9,6 +9,9 @@ import { useNotebook } from "@/lib/notebook";
 import { Button } from "@/components/ui/button";
 import { ReadAloud } from "@/components/reference/ReadAloud";
 import { BookmarkButton } from "@/components/reference/BookmarkButton";
+import { GreekTerm } from "@/components/reference/GreekTerm";
+import { Switch } from "@/components/ui/switch";
+import { annotateChapter } from "@/lib/greek-annotations";
 import { Minus, Plus, ArrowLeft, ArrowRight } from "lucide-react";
 export const Route = createFileRoute("/library/$work/$chapter")({
   loader: async ({ params }) => {
@@ -44,6 +47,9 @@ function ChapterReader() {
   const [size, setSize] = useState(1);
   const [reflection, setReflection] = useState("");
   const [saved, setSaved] = useState(false);
+  const [showGreek, setShowGreek] = useState(false);
+  const annotated = useMemo(() => annotateChapter(chapter.paragraphs, work.slug, chapter.id), [chapter.paragraphs, work.slug, chapter.id]);
+  const hasGreek = annotated.some((parts) => parts.some((part) => part.term));
   useEffect(() => {
     update((d) => ({ ...d, reader: { ...d.reader, [work.slug]: chapter.id } }));
     setReflection("");
@@ -92,7 +98,7 @@ function ChapterReader() {
             {chapter.title}
           </h1>
           <div className="flex flex-wrap items-center justify-between gap-4 border-y border-border py-3 mb-10">
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1">
               <Button
                 variant="ghost"
                 size="icon"
@@ -117,6 +123,10 @@ function ChapterReader() {
                 <Plus />
               </Button>
               <ReadAloud text={chapter.paragraphs.join("\n\n")} />
+              {hasGreek && <div className="ml-3 flex items-center gap-2">
+                <Switch id="reader-greek" checked={showGreek} onCheckedChange={setShowGreek} />
+                <label htmlFor="reader-greek" className="text-xs text-muted-foreground cursor-pointer">Greek terms</label>
+              </div>}
             </div>
             <a
               href={work.source}
@@ -148,7 +158,7 @@ function ChapterReader() {
                   >
                     {i + 1}
                   </a>
-                  {p}
+                  {showGreek ? annotated[i]?.map((part, index) => part.term ? <GreekTerm key={index} text={part.text} term={part.term} /> : part.text) : p}
                 </p>
                 <div className="pl-6 flex justify-end">
                   <BookmarkButton id={`reader:${work.slug}:${chapter.id}:${i + 1}`} />
