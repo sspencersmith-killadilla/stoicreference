@@ -65,9 +65,9 @@ describe("reading and practice scope", () => {
         `${s.work}/${s.chapter}`,
       ).toBe(true);
   });
-  it("loads all 16 works with 806 nonempty, uniquely numbered chapters", async () => {
-    expect(LIBRARY).toHaveLength(16);
-    expect(LIBRARY.reduce((sum, w) => sum + w.chapters.length, 0)).toBe(806);
+  it("loads all 22 works with 869 nonempty, uniquely numbered chapters", async () => {
+    expect(LIBRARY).toHaveLength(22);
+    expect(LIBRARY.reduce((sum, w) => sum + w.chapters.length, 0)).toBe(869);
     for (const catalog of LIBRARY) {
       const work = await loadWork(catalog.slug);
       expect(work?.chapters).toHaveLength(catalog.chapters.length);

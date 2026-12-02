@@ -88,20 +88,15 @@ function LibraryIndex() {
           </li>
         ))}
       </ul>
-      <section className="mt-12 border-t border-border pt-8">
-        <h2 className="font-display text-2xl mb-4">Musonius Rufus: archival edition</h2>
-        <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">
-          The surviving lectures and fragments are available in Cora E. Lutz’s 1947 edition. The
-          scan is linked here rather than presented as an unchecked transcription.
+      <section className="mt-12 border-t border-border pt-8 max-w-3xl">
+        <h2 className="font-display text-2xl mb-4">The lost Stoics</h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          No complete book by Zeno, Cleanthes, Chrysippus, Panaetius, or Posidonius survives. Their
+          volumes here gather what does: Cleanthes’ Hymn to Zeus, ancient reports of their lives and
+          doctrines, and Cicero’s and Seneca’s works built on Panaetius and Posidonius. Those reports
+          are testimony in a later author’s words, not the philosophers’ own. Musonius Rufus and
+          Hierocles survive in longer excerpts, recorded by a pupil and preserved by Stobaeus.
         </p>
-        <a
-          href="https://archive.org/details/MUSONIUSRUFUSSTOICFRAGMENTS"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm mt-4 underline decoration-border underline-offset-4"
-        >
-          Read the archival edition <ArrowUpRight size={15} />
-        </a>
       </section>
       <section className="mt-12 border-t border-border pt-8 max-w-3xl">
         <h2 className="font-display text-2xl mb-4">A note on translations</h2>
@@ -113,7 +108,8 @@ function LibraryIndex() {
           editions use 53.
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground mt-4">
-          The reading texts were transcribed from Project Gutenberg and Standard Ebooks editions,
+          The reading texts were transcribed from Project Gutenberg, Standard Ebooks, Wikisource, and
+          Internet Archive editions,
           with numbered reading paragraphs and editorial footnote markers omitted. The source
           editions retain their notes. Their historical claims are not medical advice or
           endorsements of ancient social hierarchies.

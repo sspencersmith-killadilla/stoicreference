@@ -16,3 +16,4 @@
 - Keep personal notes, practice drafts, bookmarks, and progress in a versioned browser-only notebook with explicit export/import; this avoids transmitting private reflection to the Ask service.
 - Use a shared UTC calendar and sourced passage collection for the homepage, daily reader, and RSS so daily selections stay consistent.
 - Link quote citations to available edition chapters, labeling them as cited context rather than asserting exact wording across translations.
+- Present lost-Stoic volumes (Zeno, Cleanthes, Chrysippus, Panaetius, Posidonius) as ancient testimony in a later author's words, with the reporting author and translator credited; no complete works survive.

@@ -2,6 +2,21 @@ import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { getPhilosopher, quotesByAuthor, type Philosopher } from "@/data/philosophers";
 import type { Quote } from "@/data/quotes";
 import { QuoteCard } from "@/components/QuoteCard";
+import { LIBRARY } from "@/data/library-catalog";
+
+const READ_IN_LIBRARY: Record<string, string[]> = {
+  "zeno-of-citium": ["zeno-of-citium"],
+  cleanthes: ["cleanthes"],
+  chrysippus: ["chrysippus", "zeno-of-citium"],
+  "panaetius-of-rhodes": ["on-duties"],
+  posidonius: ["on-duties"],
+  "musonius-rufus": ["musonius-rufus-lectures"],
+  hierocles: ["hierocles-ethical-fragments"],
+  cicero: ["on-duties"],
+  "diogenes-laertius": ["zeno-of-citium", "cleanthes", "chrysippus"],
+  "marcus-aurelius": ["meditations"],
+  epictetus: ["discourses", "enchiridion"],
+};
 
 export const Route = createFileRoute("/philosophers/$slug")({
   loader: ({ params }) => {
@@ -68,6 +83,13 @@ export const Route = createFileRoute("/philosophers/$slug")({
 function PhilosopherPage() {
   const { philosopher } = Route.useLoaderData() as { philosopher: Philosopher };
   const quotes = quotesByAuthor(philosopher.name as Quote["author"]);
+  const reading = (READ_IN_LIBRARY[philosopher.slug] ??
+    (philosopher.slug === "seneca"
+      ? LIBRARY.filter((w) => w.author === "Seneca").map((w) => w.slug)
+      : [])
+  )
+    .map((slug) => LIBRARY.find((w) => w.slug === slug))
+    .filter((w) => w !== undefined);
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-12 md:py-16">
@@ -94,6 +116,26 @@ function PhilosopherPage() {
           ))}
         </ul>
       </section>
+
+      {reading.length > 0 && (
+        <section className="mt-10">
+          <h2 className="font-serif text-xl mb-3">Read in the library</h2>
+          <ul className="space-y-2">
+            {reading.map((w) => (
+              <li key={w.slug}>
+                <Link
+                  to="/library/$work"
+                  params={{ work: w.slug }}
+                  className="font-serif text-lg italic underline decoration-border underline-offset-4"
+                >
+                  {w.title}
+                </Link>
+                <span className="text-muted-foreground"> — {w.translator}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="mt-12">
         <h2 className="font-serif text-xl mb-6">Selected passages</h2>

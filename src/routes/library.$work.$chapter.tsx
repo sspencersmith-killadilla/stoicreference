@@ -133,7 +133,7 @@ function ChapterReader() {
                 key={i}
                 className="group/paragraph relative scroll-mt-10 py-3 border-l-2 border-transparent target:border-foreground target:bg-secondary/40"
               >
-                <p className="pl-6 pr-2">
+                <p className="pl-6 pr-2 whitespace-pre-line">
                   <a
                     href={`#p-${i + 1}`}
                     aria-label={`Paragraph ${i + 1}`}

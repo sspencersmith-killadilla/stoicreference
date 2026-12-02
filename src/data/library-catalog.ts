@@ -4203,4 +4203,379 @@ export const LIBRARY = [
       },
     ],
   },
+  {
+    "slug": "musonius-rufus-lectures",
+    "title": "Lectures",
+    "author": "Musonius Rufus",
+    "translator": "Cora E. Lutz (1947)",
+    "source": "https://archive.org/details/MUSONIUSRUFUSSTOICFRAGMENTS",
+    "description": "The twenty-one surviving lectures of Epictetus’ teacher, recorded by his pupil Lucius and preserved by Stobaeus: on women and philosophy, training, exile, marriage, food, and old age. Transcribed from the scan of Lutz’s edition.",
+    "chapters": [
+      {
+        "id": "1",
+        "title": "I · That There Is No Need of Giving Many Proofs for One Problem",
+        "count": 6
+      },
+      {
+        "id": "2",
+        "title": "II · That Man Is Born with an Inclination toward Virtue",
+        "count": 4
+      },
+      {
+        "id": "3",
+        "title": "III · That Women Too Should Study Philosophy",
+        "count": 6
+      },
+      {
+        "id": "4",
+        "title": "IV · Should Daughters Receive the Same Education as Sons?",
+        "count": 10
+      },
+      {
+        "id": "5",
+        "title": "V · Which Is More Effective, Theory or Practice?",
+        "count": 4
+      },
+      {
+        "id": "6",
+        "title": "VI · On Training",
+        "count": 6
+      },
+      {
+        "id": "7",
+        "title": "VII · That One Should Disdain Hardships",
+        "count": 3
+      },
+      {
+        "id": "8",
+        "title": "VIII · That Kings Also Should Study Philosophy",
+        "count": 10
+      },
+      {
+        "id": "9",
+        "title": "IX · That Exile Is Not an Evil",
+        "count": 17
+      },
+      {
+        "id": "10",
+        "title": "X · Will the Philosopher Prosecute Anyone for Personal Injury?",
+        "count": 4
+      },
+      {
+        "id": "11",
+        "title": "XI · What Means of Livelihood Is Appropriate for a Philosopher?",
+        "count": 11
+      },
+      {
+        "id": "12",
+        "title": "XII · On Sexual Indulgence",
+        "count": 4
+      },
+      {
+        "id": "13a",
+        "title": "XIIIA · What Is the Chief End of Marriage?",
+        "count": 2
+      },
+      {
+        "id": "13b",
+        "title": "XIIIB · What Is the Chief End of Marriage? (continued)",
+        "count": 2
+      },
+      {
+        "id": "14",
+        "title": "XIV · Is Marriage a Handicap for the Pursuit of Philosophy?",
+        "count": 7
+      },
+      {
+        "id": "15",
+        "title": "XV · Should Every Child That Is Born Be Raised?",
+        "count": 7
+      },
+      {
+        "id": "16",
+        "title": "XVI · Must One Obey One’s Parents under All Circumstances?",
+        "count": 11
+      },
+      {
+        "id": "17",
+        "title": "XVII · What Is the Best Viaticum for Old Age?",
+        "count": 7
+      },
+      {
+        "id": "18a",
+        "title": "XVIIIA · On Food",
+        "count": 3
+      },
+      {
+        "id": "18b",
+        "title": "XVIIIB · On Food (continued)",
+        "count": 6
+      },
+      {
+        "id": "19",
+        "title": "XIX · On Clothing and Shelter",
+        "count": 5
+      },
+      {
+        "id": "20",
+        "title": "XX · On Furnishings",
+        "count": 5
+      },
+      {
+        "id": "21",
+        "title": "XXI · On Cutting the Hair",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "slug": "hierocles-ethical-fragments",
+    "title": "Ethical Fragments: How We Ought to Conduct Ourselves",
+    "author": "Hierocles",
+    "translator": "Thomas Taylor (1822)",
+    "source": "https://archive.org/details/politicalfragmen00taylrich",
+    "description": "The Stoic Hierocles’ extracts on duties, preserved by Stobaeus: towards the gods, country, parents, brothers, wife, kindred (the passage with the famous circles of concern), and household. Taylor’s notes omitted. His Elements of Ethics, known from papyrus, has no public-domain English translation.",
+    "chapters": [
+      {
+        "id": "gods",
+        "title": "How We Ought to Conduct Ourselves towards the Gods",
+        "count": 4
+      },
+      {
+        "id": "country",
+        "title": "How We Ought to Conduct Ourselves towards Our Country",
+        "count": 5
+      },
+      {
+        "id": "parents",
+        "title": "How We Ought to Conduct Ourselves towards Our Parents",
+        "count": 8
+      },
+      {
+        "id": "brothers",
+        "title": "On Fraternal Love",
+        "count": 8
+      },
+      {
+        "id": "marriage",
+        "title": "On Wedlock",
+        "count": 16
+      },
+      {
+        "id": "kindred",
+        "title": "How We Ought to Conduct Ourselves towards Our Kindred",
+        "count": 5
+      },
+      {
+        "id": "household",
+        "title": "On Economics",
+        "count": 5
+      }
+    ]
+  },
+  {
+    "slug": "zeno-of-citium",
+    "title": "Zeno of Citium: Life, Sayings, and the Stoic System",
+    "author": "Zeno of Citium",
+    "translator": "Robert Drew Hicks (1925)",
+    "source": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_VII",
+    "description": "No book by Zeno survives. This is the fullest ancient account: Diogenes Laërtius’ life of the founder, with his sayings, the titles of his lost works, and the summary of early Stoic logic, ethics, and physics. Testimony, not Zeno’s own wording.",
+    "chapters": [
+      {
+        "id": "life",
+        "title": "Life and Sayings (DL 7.1–38)",
+        "count": 54
+      },
+      {
+        "id": "logic",
+        "title": "Stoic Logic and Theory of Knowledge (DL 7.39–83)",
+        "count": 65
+      },
+      {
+        "id": "ethics",
+        "title": "Stoic Ethics (DL 7.84–131)",
+        "count": 56
+      },
+      {
+        "id": "physics",
+        "title": "Stoic Physics and Theology (DL 7.132–160)",
+        "count": 29
+      },
+      {
+        "id": "pupils",
+        "title": "Dissenting Pupils: Ariston, Herillus, Dionysius (DL 7.160–167)",
+        "count": 17
+      }
+    ]
+  },
+  {
+    "slug": "cleanthes",
+    "title": "Hymn to Zeus, with the Life of Cleanthes",
+    "author": "Cleanthes",
+    "translator": "E. H. Blakeney (1921); R. D. Hicks (1925)",
+    "source": "https://en.wikisource.org/wiki/The_Hymn_of_Cleanthes",
+    "description": "The Hymn to Zeus, the longest piece of early Stoic writing to survive complete, in Blakeney’s verse translation with his introduction, and Diogenes Laërtius’ life of Cleanthes and his pupil Sphaerus.",
+    "chapters": [
+      {
+        "id": "hymn",
+        "title": "The Hymn to Zeus",
+        "count": 8
+      },
+      {
+        "id": "introduction",
+        "title": "Blakeney’s Introduction to the Hymn",
+        "count": 9
+      },
+      {
+        "id": "life",
+        "title": "Life and Sayings of Cleanthes (DL 7.168–176)",
+        "count": 15
+      },
+      {
+        "id": "sphaerus",
+        "title": "Sphaerus (DL 7.177–178)",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "slug": "chrysippus",
+    "title": "Chrysippus: Life, Sayings, and Catalogue of Works",
+    "author": "Chrysippus",
+    "translator": "Robert Drew Hicks (1925)",
+    "source": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_VII",
+    "description": "Chrysippus wrote over 700 books, none of which survive. Diogenes Laërtius preserves his life, sayings, and the partial catalogue of his writings on logic and ethics. His doctrines are also summarised in the Stoic system printed with Zeno.",
+    "chapters": [
+      {
+        "id": "life",
+        "title": "Life and Sayings (DL 7.179–188)",
+        "count": 20
+      },
+      {
+        "id": "works",
+        "title": "Catalogue of Writings (DL 7.189–202)",
+        "count": 147
+      }
+    ]
+  },
+  {
+    "slug": "on-duties",
+    "title": "On Duties (De Officiis), after Panaetius — with Posidonius",
+    "author": "Panaetius & Posidonius (via Cicero and Seneca)",
+    "translator": "Walter Miller (1913); Richard M. Gummere (1917–1925)",
+    "source": "https://www.gutenberg.org/ebooks/47001",
+    "description": "Panaetius’ treatise On Duties is lost, but Cicero says he followed it closely in Books I–II of De Officiis; Book III takes up Posidonius’ treatment of the conflict between right and expedient. Closing with Seneca’s Letter 90, his long engagement with Posidonius on philosophy and civilisation. Cicero’s and Seneca’s wording, not the Greek Stoics’ own.",
+    "chapters": [
+      {
+        "id": "1-1",
+        "title": "Book I · §§1–20",
+        "count": 25
+      },
+      {
+        "id": "1-21",
+        "title": "Book I · §§21–40",
+        "count": 26
+      },
+      {
+        "id": "1-41",
+        "title": "Book I · §§41–60",
+        "count": 30
+      },
+      {
+        "id": "1-61",
+        "title": "Book I · §§61–80",
+        "count": 24
+      },
+      {
+        "id": "1-81",
+        "title": "Book I · §§81–100",
+        "count": 28
+      },
+      {
+        "id": "1-101",
+        "title": "Book I · §§101–120",
+        "count": 26
+      },
+      {
+        "id": "1-121",
+        "title": "Book I · §§121–140",
+        "count": 30
+      },
+      {
+        "id": "1-141",
+        "title": "Book I · §§141–160",
+        "count": 24
+      },
+      {
+        "id": "1-161",
+        "title": "Book I · §§161–161",
+        "count": 1
+      },
+      {
+        "id": "2-1",
+        "title": "Book II · §§1–20",
+        "count": 26
+      },
+      {
+        "id": "2-21",
+        "title": "Book II · §§21–40",
+        "count": 27
+      },
+      {
+        "id": "2-41",
+        "title": "Book II · §§41–60",
+        "count": 28
+      },
+      {
+        "id": "2-61",
+        "title": "Book II · §§61–80",
+        "count": 24
+      },
+      {
+        "id": "2-81",
+        "title": "Book II · §§81–88",
+        "count": 14
+      },
+      {
+        "id": "3-1",
+        "title": "Book III · §§1–20",
+        "count": 18
+      },
+      {
+        "id": "3-21",
+        "title": "Book III · §§21–40",
+        "count": 28
+      },
+      {
+        "id": "3-41",
+        "title": "Book III · §§41–60",
+        "count": 27
+      },
+      {
+        "id": "3-61",
+        "title": "Book III · §§61–80",
+        "count": 30
+      },
+      {
+        "id": "3-81",
+        "title": "Book III · §§81–100",
+        "count": 45
+      },
+      {
+        "id": "3-101",
+        "title": "Book III · §§101–120",
+        "count": 41
+      },
+      {
+        "id": "3-121",
+        "title": "Book III · §§121–121",
+        "count": 2
+      },
+      {
+        "id": "posidonius-letter-90",
+        "title": "Posidonius in Seneca: Letter XC On the Part Played by Philosophy in the Progress of Man",
+        "count": 42
+      }
+    ]
+  },
 ] as const;
