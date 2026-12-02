@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { RECEPTION } from "@/data/reception";
 import { LEXICON } from "@/data/lexicon";
+import { LIBRARY } from "@/data/library-catalog";
 import { ReferencePage } from "@/components/reference/ReferencePage";
 import { CopyCitation } from "@/components/reference/CopyCitation";
 import { referenceHead } from "@/lib/reference-seo";
@@ -30,6 +31,8 @@ export const Route = createFileRoute("/reception/$slug")({
             description: s.summary,
             url,
             datePublished: s.published,
+            dateModified: s.reviewed,
+            citation: s.sources.map((source) => source.url),
             image: cardImageUrl("reception", s.slug),
             author: { "@type": "Organization", name: "Ask the Stoics", url: SITE },
             publisher: { "@type": "Organization", name: "Ask the Stoics", url: SITE },
@@ -91,7 +94,7 @@ function StudyPage() {
               return c ? (
                 <li key={slug}>
                   <Link to="/lexicon/$term" params={{ term: slug }} className="inline-block border border-border px-3 py-1 text-xs hover:border-foreground hover:text-ink transition-colors">
-                    {c.title} <span className="text-muted-foreground">· {c.original}</span>
+                    {c.title} <span className="text-muted-foreground">· {slug === "memento-mori" ? `Latin: ${c.original}` : c.original}</span>
                   </Link>
                 </li>
               ) : null;
@@ -107,6 +110,7 @@ function StudyPage() {
                 <blockquote className="border-l-2 border-foreground pl-6 font-serif italic text-lg leading-[1.8]">“{p.text}”</blockquote>
                 <figcaption className="pl-6 mt-3 text-sm">
                   <span className="text-ink">— {p.citation}</span>
+                  <span className="block text-muted-foreground mt-1">Translation: {LIBRARY.find((w) => w.slug === p.work)?.translator}</span>
                   <span className="block text-muted-foreground mt-1">{p.note}</span>
                   <span className="mt-3 flex flex-wrap items-center gap-4">
                     <Link to="/library/$work/$chapter" params={{ work: p.work, chapter: p.chapter }} hash={`p-${p.paragraph}`} className="underline decoration-border underline-offset-4">
@@ -124,8 +128,20 @@ function StudyPage() {
           <h2 id="divergence" className="font-display text-2xl mb-4">{s.divergence.heading}</h2>
           <div className="space-y-4">{s.divergence.paragraphs.map((p, i) => <p key={i}>{p}</p>)}</div>
         </aside>
+        <section className="border-t border-border pt-8" aria-labelledby="sources">
+          <h2 id="sources" className="font-display text-2xl mb-5">Sources &amp; Editorial Notes</h2>
+          <ol className="list-decimal pl-5 space-y-5 text-sm">
+            {s.sources.map((source) => (
+              <li key={source.url} className="pl-1">
+                <a href={source.url} className="underline decoration-border underline-offset-4">{source.title}</a>
+                <p className="text-muted-foreground mt-1">{source.locator}</p>
+                <p className="mt-1">{source.note}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
         <p className="text-xs text-muted-foreground border-t border-border pt-5">
-          Editorial analysis by Ask the Stoics. Passages are quoted from the public-domain translations in the Library; paragraph numbers refer to this site’s edition.
+          Editorial analysis by Ask the Stoics. Source review: {s.reviewed}. Historical claims and interpretations are distinguished above. Primary text parallels are exact excerpts from the credited Library editions, not necessarily the wording used by the modern work or figure; paragraph anchors refer to this site’s edition.
         </p>
       </article>
     </ReferencePage>

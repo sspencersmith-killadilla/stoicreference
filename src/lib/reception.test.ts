@@ -12,6 +12,30 @@ describe("classical reception", () => {
         expect(para, `${s.slug} ${p.citation}`).toContain(p.text);
       }
   });
+  it("classifies Gladiator as thematic, not an explicitly cited Stoic work", () => {
+    const study = RECEPTION.find((s) => s.slug === "gladiator");
+    expect(study?.type).toBe("Thematic Parallel");
+    expect(study?.categories).toEqual(["film"]);
+  });
+  it("anchors the fettered-leg passage in Discourses 1.1 rather than the handbook", async () => {
+    const study = RECEPTION.find((s) => s.slug === "a-man-in-full");
+    const passage = study?.parallels.find((p) => p.text.startsWith("You may fetter my leg"));
+    if (!passage) throw new Error("Missing fettered-leg parallel");
+    expect(passage?.work).toBe("discourses");
+    expect(passage?.chapter).toBe("1-1");
+    expect(passage?.paragraph).toBe(6);
+    const work = await loadWork("discourses");
+    expect(work?.chapters.find((c) => c.id === "1-1")?.paragraphs[5]).toContain(passage?.text);
+  });
+  it("uses George Long’s 1877 edition for Stockdale’s handbook parallels", async () => {
+    const study = RECEPTION.find((s) => s.slug === "james-stockdale");
+    expect(study?.parallels.map((p) => p.chapter)).toEqual(["9", "5", "8"]);
+    for (const p of study?.parallels ?? []) {
+      expect(p.work).toBe("enchiridion");
+      const work = await loadWork(p.work);
+      expect(work?.translator).toBe("George Long (1877)");
+    }
+  });
   it("links concept pills only to existing lexicon entries", () => {
     for (const s of RECEPTION) for (const c of s.concepts) expect(LEXICON.some((t) => t.slug === c)).toBe(true);
   });
@@ -21,9 +45,11 @@ describe("classical reception", () => {
     expect(receptionFor.concept("prohairesis").length).toBeGreaterThan(0);
   });
   it("copies plain text and a Markdown permalink to the paragraph", () => {
-    const p = RECEPTION[0]!.parallels[0]!;
+    const p = RECEPTION[0]?.parallels[0];
+    if (!p) throw new Error("Missing opening reception parallel");
     const c = citationText(p);
     expect(c.plain).toContain("https://askthestoics.org/library/enchiridion/1#p-1");
-    expect(c.markdown).toContain("[Epictetus, Enchiridion 1.1](https://askthestoics.org/library/enchiridion/1#p-1)");
+    expect(c.markdown).toContain("[Epictetus, Enchiridion 1 (opening paragraph)](https://askthestoics.org/library/enchiridion/1#p-1)");
+    expect(c.plain).toContain("Translation: George Long (1877)");
   });
 });

@@ -1,5 +1,7 @@
 # Tasks
 
+- [x] Review all three reception essays against primary and authoritative sources; correct claims, quotation handling, and visible source credits; verify seven tests and desktop/mobile reading links. Wolfe plot details were cross-checked through published criticism, not a full inspection of the novel; that limitation is stated in its source notes.
+
 - [x] Add optional bilingual Greek annotations to the library, with concise definitions and cited context; verified unchanged edition text, 21 passing tests, and desktop/mobile reading.
 
 - [x] Replace the missing favicon with the existing brand glyph and verify it in the browser.

@@ -23,3 +23,4 @@
 - Substack has no public share-intent URL: the Substack button copies a ready note and opens Substack Notes.
 - Keep Greek reading annotations in a browser-safe, chapter-scoped concept registry, separate from canonical text; opt-in popovers mark at most five distinct concepts once per chapter and identify conceptual rather than word-aligned equivalence to avoid false translation claims and reader clutter.
 - Reception case studies live in src/data/reception.ts; parallels are verbatim library excerpts with paragraph anchors (enforced by test), and library/lexicon "Referenced in" drawers derive from that data so no reverse links are hand-maintained.
+- Reception studies carry source locators and review dates; visible and copied translation credits derive from the library catalog so essays cannot silently drift to another edition.
