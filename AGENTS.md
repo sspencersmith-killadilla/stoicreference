@@ -17,3 +17,4 @@
 - Use a shared UTC calendar and sourced passage collection for the homepage, daily reader, and RSS so daily selections stay consistent.
 - Link quote citations to available edition chapters, labeling them as cited context rather than asserting exact wording across translations.
 - Present lost-Stoic volumes (Zeno, Cleanthes, Chrysippus, Panaetius, Posidonius) as ancient testimony in a later author's words, with the reporting author and translator credited; no complete works survive.
+- Each /answers page opens with a self-contained quotable summary and pulls supporting quotes from the shared corpus by theme; this keeps AI-citable answers sourced without hand-maintained quote IDs.

@@ -280,6 +280,8 @@ function SiteFooter() {
         <nav className="flex flex-wrap gap-x-6 gap-y-2 small-caps text-[10px]">
           <Link to="/library">Library</Link>
           <Link to="/lexicon">Lexicon</Link>
+          <Link to="/answers">Questions</Link>
+          <Link to="/sources">Sources</Link>
           <Link to="/practice">Practice</Link>
           <Link to="/guides">Reading Paths</Link>
           <Link to="/today">Daily Reading</Link>

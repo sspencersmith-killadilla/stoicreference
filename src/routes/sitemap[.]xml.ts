@@ -7,6 +7,7 @@ import { LIBRARY } from "@/data/library-catalog";
 import { LEXICON } from "@/data/lexicon";
 import { EXERCISES } from "@/data/practice";
 import { GUIDES } from "@/data/guides";
+import { ANSWERS } from "@/data/answers";
 
 const BASE_URL = "https://askthestoics.org";
 
@@ -24,6 +25,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/", changefreq: "daily", priority: "1.0" },
           { path: "/library", priority: "0.9" },
           { path: "/lexicon", priority: "0.8" },
+          { path: "/answers", changefreq: "weekly", priority: "0.9" },
+          { path: "/sources", changefreq: "yearly", priority: "0.5" },
           { path: "/practice", priority: "0.8" },
           { path: "/guides", priority: "0.8" },
           { path: "/today", changefreq: "daily", priority: "0.8" },
@@ -42,6 +45,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             { path: `/library/${w.slug}`, priority: "0.8" },
             ...w.chapters.map((c) => ({ path: `/library/${w.slug}/${c.id}`, priority: "0.6" })),
           ]),
+          ...ANSWERS.map((x) => ({ path: `/answers/${x.slug}`, priority: "0.8" })),
           ...LEXICON.map((t) => ({ path: `/lexicon/${t.slug}`, priority: "0.7" })),
           ...EXERCISES.map((e) => ({ path: `/practice/${e.slug}`, priority: "0.7" })),
           ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, priority: "0.7" })),

@@ -1,21 +1,124 @@
 # The Stoic Reference
 
-> Ask any life question and get sourced Stoic quotes from Marcus Aurelius, Seneca, Epictetus, and Musonius Rufus, with modern interpretations.
+> A free reference to Stoic philosophy: complete public-domain texts of Marcus Aurelius, Seneca, Epictetus, Musonius Rufus and others, over 1,000 cited quotations, a lexicon of Stoic concepts, sourced answers to common questions, and daily practice exercises.
 
-## Pages
+Every quotation names its author, work, section and public-domain translator, and links to the full chapter where available. Question answers and lexicon definitions are editorial summaries; the ancient texts are the primary sources. Fragments of the lost early Stoics (Zeno, Cleanthes, Chrysippus, Panaetius, Posidonius) are presented as testimony in later authors' words. See /sources for editions and methods.
 
-- [Home — Ask the Stoics](/): Question search and a daily meditation.
-- [Philosophers](/philosophers): The four principal Roman Stoics.
-- [Themes](/themes): Stoic teachings organized by subject.
-- [Daily Word Search](/wordsearch): A themed Stoic word search, refreshed each day.
-- [About](/about): What Stoicism is and how this reference works.
+## Key pages
+
+- [What is Stoicism?](/what-is-stoicism): Overview of the philosophy, its history and core ideas.
+- [Stoic Quotes](/stoic-quotes): Curated, cited quotations.
+- [Memento Mori](/memento-mori): The Stoic practice of remembering death.
+- [Questions about Stoicism](/answers): Short sourced answers to common questions.
+- [Lexicon](/lexicon): Definitions of Stoic terms.
+- [Library](/library): Complete public-domain Stoic texts.
+- [Reading paths](/guides): Structured reading plans.
+- [Practice](/practice): Daily Stoic exercises.
+- [Sources & methods](/sources): Translations used and how citations work.
+
+## Questions
+
+- [What did Marcus Aurelius say about anger?](/answers/what-did-marcus-aurelius-say-about-anger): Marcus Aurelius treated anger as a judgment we add to events, not something events force on us; he reminded himself that wrongdoers act from ignorance and that anger usually harms the angry person more than the offence did.
+- [What did Seneca say about anger?](/answers/what-did-seneca-say-about-anger): Seneca called anger a brief madness and argued in On Anger that it should be refused from the start rather than moderated, because once admitted it overrules reason.
+- [What is the dichotomy of control?](/answers/what-is-the-dichotomy-of-control): The dichotomy of control is Epictetus's teaching that some things are up to us (our judgments, intentions, desires and aversions) and everything else is not, so peace comes from focusing effort on the first group.
+- [How do Stoics deal with anxiety?](/answers/how-do-stoics-deal-with-anxiety): Stoics deal with anxiety by separating what is happening from the story they tell about it, keeping attention on the present task, and rehearsing difficulties in advance so that they lose their power to surprise.
+- [What do Stoics say about death?](/answers/what-do-stoics-say-about-death): The Stoics taught that death is natural, unavoidable and not in itself an evil; remembering it daily (memento mori) is meant to sharpen how we use the time we have, not to darken it.
+- [How do Stoics handle grief?](/answers/how-do-stoics-handle-grief): Stoics accept that grief is natural but counsel against letting it become endless; Seneca's consolations urge gratitude for the time shared and a gradual return to life and duty.
+- [What is amor fati?](/answers/what-is-amor-fati): Amor fati, 'love of fate', is a later Latin phrase (popularised by Nietzsche) for an attitude the Stoics taught: not merely enduring what happens, but welcoming it as part of the whole.
+- [What does memento mori mean?](/answers/what-is-memento-mori): Memento mori is Latin for 'remember that you will die'; in Stoic practice it is a reminder to live well now rather than postpone life.
+- [What are the four Stoic virtues?](/answers/what-are-the-four-stoic-virtues): The four cardinal Stoic virtues are wisdom, justice, courage and temperance (self-control); the Stoics held that these are aspects of a single excellence and that virtue is the only true good.
+- [Is Stoicism about suppressing emotions?](/answers/is-stoicism-about-suppressing-emotions): No. The Stoics aimed to be free of passions they saw as mistaken judgments, such as rage or panic, while welcoming 'good feelings' like joy, caution and goodwill; the goal is clear judgment, not numbness.
+- [How is Stoicism different from Buddhism?](/answers/stoicism-vs-buddhism): Both teach that suffering comes largely from our judgments and attachments, but Stoicism centres on virtue and duty within a rational cosmos, while Buddhism centres on ending craving and on the doctrines of impermanence and non-self.
+- [How is Stoicism different from Epicureanism?](/answers/stoicism-vs-epicureanism): Epicureans held that pleasure, understood as freedom from pain and anxiety, is the goal of life; Stoics held that virtue alone is good and that pleasure is at most a preferred indifferent.
+- [How do I start practising Stoicism?](/answers/how-to-start-practicing-stoicism): Start with a short morning intention and an evening review, read a little of Epictetus's Enchiridion or Marcus Aurelius's Meditations each day, and practise asking 'is this up to me?' when something upsets you.
+- [What should I read first on Stoicism?](/answers/what-should-i-read-first-on-stoicism): Most readers start with Epictetus's Enchiridion (short and practical), then Marcus Aurelius's Meditations and a selection of Seneca's Letters; all three are free in our library.
+- [What did Epictetus teach?](/answers/what-did-epictetus-teach): Epictetus taught that we are disturbed not by things but by our judgments about them, that freedom lies in mastering our own choices, and that philosophy must be practised daily rather than merely studied.
+- [What did Seneca say about time?](/answers/what-did-seneca-say-about-time): Seneca argued that life is not short but that we waste much of it; in On the Shortness of Life and the first of his Letters he urges us to guard our time as the one thing truly our own.
+- [What do Stoics say about money and wealth?](/answers/what-do-stoics-say-about-money): Stoics classed wealth as a 'preferred indifferent': reasonable to pursue and use well, but neither good nor bad in itself, and never worth sacrificing virtue for.
+- [What do Stoics say about adversity?](/answers/what-do-stoics-say-about-adversity): The Stoics saw adversity as material for virtue: hardship is not an evil but an occasion to practise courage, patience and judgment, and 'the obstacle becomes the way'.
+- [How should we deal with difficult people, according to the Stoics?](/answers/what-do-stoics-say-about-other-people): Stoics advise expecting difficult behaviour, remembering that people act on what seems good to them, and responding with justice and patience rather than resentment, since we are made for cooperation.
+- [What is the Stoic 'view from above'?](/answers/what-is-the-view-from-above): The view from above is a Stoic exercise of imagining human affairs from a great height or across vast time, to see daily worries in proportion and feel part of a larger whole.
+- [What is premeditatio malorum?](/answers/what-is-stoic-premeditation): Premeditatio malorum, 'premeditation of evils', is the Stoic practice of calmly imagining setbacks in advance so that they arrive as expected rather than as shocks.
+- [What is the Stoic reserve clause?](/answers/what-is-the-stoic-reserve-clause): The reserve clause is the habit of adding 'if nothing prevents it' or 'fate permitting' to our plans, so that we act fully while accepting that the outcome is not ours to command.
+- [Who founded Stoicism?](/answers/who-founded-stoicism): Stoicism was founded by Zeno of Citium in Athens around 300 BC; it takes its name from the Stoa Poikilē, the Painted Porch, where he taught.
+- [What does 'living according to nature' mean?](/answers/what-does-living-according-to-nature-mean): For the Stoics, living according to nature means living according to reason, both our own rational nature and the rational order of the cosmos; in practice it means living virtuously.
+- [What are 'indifferents' in Stoicism?](/answers/what-are-stoic-indifferents): Indifferents are things neither good nor bad in themselves, such as health, wealth, reputation and even life; some are 'preferred' and reasonable to choose, but only virtue is truly good.
+- [What did Musonius Rufus teach?](/answers/what-did-musonius-rufus-teach): Musonius Rufus, Epictetus's teacher, taught a practical Stoicism focused on training through habit: simple food and dress, endurance, and the view that women should study philosophy as men do.
+- [What do Stoics say about friendship?](/answers/what-do-stoics-say-about-friendship): Stoics prize friendship between good people as one of life's great goods to choose; Seneca urges choosing friends carefully and then trusting them fully.
+- [What did the Stoics mean by courage?](/answers/what-is-stoic-courage): For the Stoics, courage is knowledge of what is truly to be feared, which is only vice; so the courageous person faces pain, loss and death steadily because they are not genuine evils.
+- [Is Stoicism a religion?](/answers/is-stoicism-a-religion): Stoicism is a philosophy, not a religion, though its ancient form included a theology: the cosmos is ordered by a rational, divine principle (logos, often called Zeus or God).
+- [What is ataraxia in Stoicism?](/answers/what-is-ataraxia): Ataraxia means tranquillity, freedom from disturbance; in Stoicism it is a by-product of virtue and right judgment, not a goal pursued for its own sake.
+
+## Lexicon
+
+- [Virtue](/lexicon/virtue): Excellence of character: the knowledge and disposition to act wisely, justly, courageously, and with self-restraint.
+- [Wisdom](/lexicon/wisdom): Practical understanding of what is good, what is bad, and what is neither.
+- [Justice](/lexicon/justice): The virtue governing fair treatment, social responsibility, and our obligations to others.
+- [Courage](/lexicon/courage): Sound judgment about what deserves fear and the steadiness to do what is right in difficulty.
+- [Temperance](/lexicon/temperance): Reasonable self-restraint: ordering desires and actions in proportion to what a good life requires.
+- [Prohairesis](/lexicon/prohairesis): In Epictetus, the faculty or disposition of reflective moral choice, especially our use of impressions.
+- [What Depends on Us](/lexicon/control): Epictetus’ distinction between what depends on us and what does not: our moral agency versus outcomes and external possessions.
+- [Impressions](/lexicon/impressions): The appearances presented to the mind: how an event initially seems, before or as we judge it.
+- [Assent](/lexicon/assent): Accepting an impression or proposition as true; a central point of responsibility in Stoic accounts of judgment.
+- [Indifferents](/lexicon/indifferents): Things that are neither moral good nor moral evil in themselves, such as health, wealth, reputation, and their opposites.
+- [Preferred Indifferents](/lexicon/preferred-indifferents): Externals with natural selective value, such as health and adequate resources, that are ordinarily reasonable to choose.
+- [Appropriate Action](/lexicon/appropriate-action): An action for which a reasonable justification can be given, fitting one’s nature, circumstances, and relationships.
+- [Oikeiosis](/lexicon/oikeiosis): The process of recognizing something as one’s own or belonging with oneself, used in Stoic accounts of self-preservation and social concern.
+- [Cosmopolitanism](/lexicon/cosmopolitanism): The idea that human beings belong to a wider moral community beyond local citizenship or group identity.
+- [Sympatheia](/lexicon/sympatheia): The mutual connectedness of parts of the cosmos within ancient Stoic natural philosophy.
+- [Logos](/lexicon/logos): Reason or rational account; in Stoic physics, the rational principle organizing the cosmos.
+- [Living According to Nature](/lexicon/nature): Living consistently with rational and social human nature within the wider order of the cosmos.
+- [Fate](/lexicon/fate): The ordered causal sequence of events in ancient Stoic accounts of the universe.
+- [The Reserve Clause](/lexicon/reservation): Undertaking an intention with the qualification that its outcome depends on circumstances beyond one’s agency.
+- [Passions](/lexicon/passions): Excessive or irrational impulses, associated with mistaken judgments about good and evil.
+- [Apatheia](/lexicon/apatheia): Freedom from the disordered passions of Stoic theory, not freedom from all feeling.
+- [Good Feelings](/lexicon/good-feelings): Rational affective responses associated with the wise person: joy, wish, and caution.
+- [Askesis](/lexicon/askesis): Deliberate exercise or training through which philosophical understanding becomes a way of acting.
+- [Premeditation of Adversity](/lexicon/premeditation): Considering possible difficulties in advance so that preparation and judgment can replace surprise or panic.
+- [Memento Mori](/lexicon/memento-mori): A reminder of mortality used to clarify priorities and the responsible use of time.
+- [Amor Fati](/lexicon/amor-fati): A later phrase, especially associated with Nietzsche, often used today for an attitude of embracing life’s circumstances.
+- [Ataraxia](/lexicon/ataraxia): Freedom from disturbance, especially prominent as an ideal in Epicurean and Pyrrhonian philosophy.
+
+## Library
+
+- [Meditations](/library/meditations): Marcus Aurelius, translated by George Long (1862).
+- [Discourses](/library/discourses): Epictetus, translated by George Long (1877).
+- [Moral Letters to Lucilius](/library/letters): Seneca, translated by Richard M. Gummere (1917–1925).
+- [On the Shortness of Life](/library/on-the-shortness-of-life): Seneca, translated by Aubrey Stewart (1887–1889).
+- [On Anger](/library/on-anger): Seneca, translated by Aubrey Stewart (1887–1889).
+- [On Tranquillity of Mind](/library/on-peace-of-mind): Seneca, translated by Aubrey Stewart (1887–1889).
+- [On Providence](/library/on-providence): Seneca, translated by Aubrey Stewart (1887–1889).
+- [On the Firmness of the Wise Person](/library/on-the-firmness-of-the-wise-person): Seneca, translated by Aubrey Stewart (1887–1889).
+- [On the Happy Life](/library/on-a-happy-life): Seneca, translated by Aubrey Stewart (1887–1889).
+- [On Leisure](/library/on-leisure): Seneca, translated by Aubrey Stewart (1887–1889).
+- [Consolation to Marcia](/library/to-marcia-on-consolation): Seneca, translated by Aubrey Stewart (1887–1889).
+- [Consolation to Helvia](/library/to-helvia-on-consolation): Seneca, translated by Aubrey Stewart (1887–1889).
+- [Consolation to Polybius](/library/to-polybius-on-consolation): Seneca, translated by Aubrey Stewart (1887–1889).
+- [On Benefits](/library/on-benefits): Seneca, translated by Aubrey Stewart (1887–1889).
+- [On Clemency](/library/on-clemency): Seneca, translated by Aubrey Stewart (1887–1889).
+- [Enchiridion](/library/enchiridion): Epictetus, translated by George Long (1877).
+- [Lectures](/library/musonius-rufus-lectures): Musonius Rufus, translated by Cora E. Lutz (1947).
+- [Ethical Fragments: How We Ought to Conduct Ourselves](/library/hierocles-ethical-fragments): Hierocles, translated by Thomas Taylor (1822).
+- [Zeno of Citium: Life, Sayings, and the Stoic System](/library/zeno-of-citium): Zeno of Citium, translated by Robert Drew Hicks (1925).
+- [Hymn to Zeus, with the Life of Cleanthes](/library/cleanthes): Cleanthes, translated by E. H. Blakeney (1921); R. D. Hicks (1925).
+- [Chrysippus: Life, Sayings, and Catalogue of Works](/library/chrysippus): Chrysippus, translated by Robert Drew Hicks (1925).
+- [On Duties (De Officiis), after Panaetius — with Posidonius](/library/on-duties): Panaetius & Posidonius (via Cicero and Seneca), translated by Walter Miller (1913); Richard M. Gummere (1917–1925).
 
 ## Philosophers
 
-- [Marcus Aurelius](/philosophers/marcus-aurelius): Roman emperor, author of the Meditations.
-- [Seneca](/philosophers/seneca): Statesman and letter-writer.
-- [Epictetus](/philosophers/epictetus): Freed slave; teacher of the Discourses and Enchiridion.
-- [Musonius Rufus](/philosophers/musonius-rufus): Roman teacher of Epictetus.
+- [Zeno of Citium](/philosophers/zeno-of-citium)
+- [Cleanthes](/philosophers/cleanthes)
+- [Chrysippus](/philosophers/chrysippus)
+- [Panaetius of Rhodes](/philosophers/panaetius-of-rhodes)
+- [Posidonius](/philosophers/posidonius)
+- [Cato the Younger](/philosophers/cato-the-younger)
+- [Marcus Aurelius](/philosophers/marcus-aurelius)
+- [Seneca the Younger](/philosophers/seneca)
+- [Epictetus](/philosophers/epictetus)
+- [Musonius Rufus](/philosophers/musonius-rufus)
+- [Cicero](/philosophers/cicero)
+- [Diogenes Laertius](/philosophers/diogenes-laertius)
+- [Hierocles](/philosophers/hierocles)
 
 ## Themes
 
@@ -29,3 +132,16 @@
 - [Fear & Anxiety](/themes/fear)
 - [Other People](/themes/others)
 - [Fate & Acceptance](/themes/fate)
+- [Grief & Loss](/themes/grief)
+- [Courage](/themes/courage)
+- [Friendship](/themes/friendship)
+
+## Optional
+
+- [A 14-Day Introduction](/guides/beginner)
+- [Grief & Loss](/guides/grief)
+- [Work, Leadership & Duty](/guides/leadership)
+- [Fear & Uncertainty](/guides/anxiety)
+- [Illness & Physical Pain](/guides/illness)
+- [Daily reading](/today): A sourced passage for each day.
+- [About](/about): About this site.

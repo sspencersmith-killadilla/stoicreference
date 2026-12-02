@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AnswersRouteImport } from './routes/answers'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as CoverageRouteImport } from './routes/coverage'
 import { Route as GuidesRouteImport } from './routes/guides'
@@ -23,11 +24,14 @@ import { Route as PhilosophersRouteImport } from './routes/philosophers'
 import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as StoicQuotesRouteImport } from './routes/stoic-quotes'
 import { Route as ThemesRouteImport } from './routes/themes'
 import { Route as TodayRouteImport } from './routes/today'
 import { Route as WhatIsStoicismRouteImport } from './routes/what-is-stoicism'
 import { Route as WordsearchRouteImport } from './routes/wordsearch'
+import { Route as AnswersIndexRouteImport } from './routes/answers.index'
+import { Route as AnswersSlugRouteImport } from './routes/answers.$slug'
 import { Route as ApiAskRouteImport } from './routes/api/ask'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
@@ -55,6 +59,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnswersRoute = AnswersRouteImport.update({
+  id: '/answers',
+  path: '/answers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AskRoute = AskRouteImport.update({
@@ -117,6 +126,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SourcesRoute = SourcesRouteImport.update({
+  id: '/sources',
+  path: '/sources',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StoicQuotesRoute = StoicQuotesRouteImport.update({
   id: '/stoic-quotes',
   path: '/stoic-quotes',
@@ -141,6 +155,16 @@ const WordsearchRoute = WordsearchRouteImport.update({
   id: '/wordsearch',
   path: '/wordsearch',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AnswersIndexRoute = AnswersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AnswersRoute,
+} as any)
+const AnswersSlugRoute = AnswersSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => AnswersRoute,
 } as any)
 const ApiAskRoute = ApiAskRouteImport.update({
   id: '/api/ask',
@@ -236,6 +260,7 @@ const ApiPublicOgQIdRoute = ApiPublicOgQIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/answers': typeof AnswersRouteWithChildren
   '/ask': typeof AskRoute
   '/coverage': typeof CoverageRoute
   '/guides': typeof GuidesRouteWithChildren
@@ -248,11 +273,13 @@ export interface FileRoutesByFullPath {
   '/practice': typeof PracticeRouteWithChildren
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sources': typeof SourcesRoute
   '/stoic-quotes': typeof StoicQuotesRoute
   '/themes': typeof ThemesRouteWithChildren
   '/today': typeof TodayRoute
   '/what-is-stoicism': typeof WhatIsStoicismRoute
   '/wordsearch': typeof WordsearchRoute
+  '/answers/$slug': typeof AnswersSlugRoute
   '/api/ask': typeof ApiAskRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/lexicon/$term': typeof LexiconTermRoute
@@ -261,6 +288,7 @@ export interface FileRoutesByFullPath {
   '/practice/$exercise': typeof PracticeExerciseRoute
   '/q/$id': typeof QIdRoute
   '/themes/$slug': typeof ThemesSlugRoute
+  '/answers/': typeof AnswersIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/lexicon/': typeof LexiconIndexRoute
   '/library/': typeof LibraryIndexRoute
@@ -282,10 +310,12 @@ export interface FileRoutesByTo {
   '/notebook': typeof NotebookRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sources': typeof SourcesRoute
   '/stoic-quotes': typeof StoicQuotesRoute
   '/today': typeof TodayRoute
   '/what-is-stoicism': typeof WhatIsStoicismRoute
   '/wordsearch': typeof WordsearchRoute
+  '/answers/$slug': typeof AnswersSlugRoute
   '/api/ask': typeof ApiAskRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/lexicon/$term': typeof LexiconTermRoute
@@ -293,6 +323,7 @@ export interface FileRoutesByTo {
   '/practice/$exercise': typeof PracticeExerciseRoute
   '/q/$id': typeof QIdRoute
   '/themes/$slug': typeof ThemesSlugRoute
+  '/answers': typeof AnswersIndexRoute
   '/guides': typeof GuidesIndexRoute
   '/lexicon': typeof LexiconIndexRoute
   '/library': typeof LibraryIndexRoute
@@ -308,6 +339,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/answers': typeof AnswersRouteWithChildren
   '/ask': typeof AskRoute
   '/coverage': typeof CoverageRoute
   '/guides': typeof GuidesRouteWithChildren
@@ -320,11 +352,13 @@ export interface FileRoutesById {
   '/practice': typeof PracticeRouteWithChildren
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sources': typeof SourcesRoute
   '/stoic-quotes': typeof StoicQuotesRoute
   '/themes': typeof ThemesRouteWithChildren
   '/today': typeof TodayRoute
   '/what-is-stoicism': typeof WhatIsStoicismRoute
   '/wordsearch': typeof WordsearchRoute
+  '/answers/$slug': typeof AnswersSlugRoute
   '/api/ask': typeof ApiAskRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/lexicon/$term': typeof LexiconTermRoute
@@ -333,6 +367,7 @@ export interface FileRoutesById {
   '/practice/$exercise': typeof PracticeExerciseRoute
   '/q/$id': typeof QIdRoute
   '/themes/$slug': typeof ThemesSlugRoute
+  '/answers/': typeof AnswersIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/lexicon/': typeof LexiconIndexRoute
   '/library/': typeof LibraryIndexRoute
@@ -349,6 +384,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/answers'
     | '/ask'
     | '/coverage'
     | '/guides'
@@ -361,11 +397,13 @@ export interface FileRouteTypes {
     | '/practice'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/sources'
     | '/stoic-quotes'
     | '/themes'
     | '/today'
     | '/what-is-stoicism'
     | '/wordsearch'
+    | '/answers/$slug'
     | '/api/ask'
     | '/guides/$slug'
     | '/lexicon/$term'
@@ -374,6 +412,7 @@ export interface FileRouteTypes {
     | '/practice/$exercise'
     | '/q/$id'
     | '/themes/$slug'
+    | '/answers/'
     | '/guides/'
     | '/lexicon/'
     | '/library/'
@@ -395,10 +434,12 @@ export interface FileRouteTypes {
     | '/notebook'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/sources'
     | '/stoic-quotes'
     | '/today'
     | '/what-is-stoicism'
     | '/wordsearch'
+    | '/answers/$slug'
     | '/api/ask'
     | '/guides/$slug'
     | '/lexicon/$term'
@@ -406,6 +447,7 @@ export interface FileRouteTypes {
     | '/practice/$exercise'
     | '/q/$id'
     | '/themes/$slug'
+    | '/answers'
     | '/guides'
     | '/lexicon'
     | '/library'
@@ -420,6 +462,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/answers'
     | '/ask'
     | '/coverage'
     | '/guides'
@@ -432,11 +475,13 @@ export interface FileRouteTypes {
     | '/practice'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/sources'
     | '/stoic-quotes'
     | '/themes'
     | '/today'
     | '/what-is-stoicism'
     | '/wordsearch'
+    | '/answers/$slug'
     | '/api/ask'
     | '/guides/$slug'
     | '/lexicon/$term'
@@ -445,6 +490,7 @@ export interface FileRouteTypes {
     | '/practice/$exercise'
     | '/q/$id'
     | '/themes/$slug'
+    | '/answers/'
     | '/guides/'
     | '/lexicon/'
     | '/library/'
@@ -460,6 +506,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AnswersRoute: typeof AnswersRouteWithChildren
   AskRoute: typeof AskRoute
   CoverageRoute: typeof CoverageRoute
   GuidesRoute: typeof GuidesRouteWithChildren
@@ -472,6 +519,7 @@ export interface RootRouteChildren {
   PracticeRoute: typeof PracticeRouteWithChildren
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SourcesRoute: typeof SourcesRoute
   StoicQuotesRoute: typeof StoicQuotesRoute
   ThemesRoute: typeof ThemesRouteWithChildren
   TodayRoute: typeof TodayRoute
@@ -497,6 +545,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/answers': {
+      id: '/answers'
+      path: '/answers'
+      fullPath: '/answers'
+      preLoaderRoute: typeof AnswersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ask': {
@@ -583,6 +638,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sources': {
+      id: '/sources'
+      path: '/sources'
+      fullPath: '/sources'
+      preLoaderRoute: typeof SourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stoic-quotes': {
       id: '/stoic-quotes'
       path: '/stoic-quotes'
@@ -617,6 +679,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/wordsearch'
       preLoaderRoute: typeof WordsearchRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/answers/': {
+      id: '/answers/'
+      path: '/'
+      fullPath: '/answers/'
+      preLoaderRoute: typeof AnswersIndexRouteImport
+      parentRoute: typeof AnswersRoute
+    }
+    '/answers/$slug': {
+      id: '/answers/$slug'
+      path: '/$slug'
+      fullPath: '/answers/$slug'
+      preLoaderRoute: typeof AnswersSlugRouteImport
+      parentRoute: typeof AnswersRoute
     }
     '/api/ask': {
       id: '/api/ask'
@@ -747,6 +823,19 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AnswersRouteChildren {
+  AnswersSlugRoute: typeof AnswersSlugRoute
+  AnswersIndexRoute: typeof AnswersIndexRoute
+}
+
+const AnswersRouteChildren: AnswersRouteChildren = {
+  AnswersSlugRoute: AnswersSlugRoute,
+  AnswersIndexRoute: AnswersIndexRoute,
+}
+
+const AnswersRouteWithChildren =
+  AnswersRoute._addFileChildren(AnswersRouteChildren)
+
 interface GuidesRouteChildren {
   GuidesSlugRoute: typeof GuidesSlugRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
@@ -844,6 +933,7 @@ const ThemesRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AnswersRoute: AnswersRouteWithChildren,
   AskRoute: AskRoute,
   CoverageRoute: CoverageRoute,
   GuidesRoute: GuidesRouteWithChildren,
@@ -856,6 +946,7 @@ const rootRouteChildren: RootRouteChildren = {
   PracticeRoute: PracticeRouteWithChildren,
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SourcesRoute: SourcesRoute,
   StoicQuotesRoute: StoicQuotesRoute,
   ThemesRoute: ThemesRouteWithChildren,
   TodayRoute: TodayRoute,
