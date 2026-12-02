@@ -36,12 +36,24 @@ describe("classical reception", () => {
       expect(work?.translator).toBe("George Long (1877)");
     }
   });
+  it("types The Remains of the Day as a critical contrast and the others as thematic parallels", () => {
+    const type = (slug: string) => RECEPTION.find((s) => s.slug === slug)?.type;
+    expect(type("the-remains-of-the-day")).toBe("Critical Contrast");
+    for (const slug of ["the-martian", "the-shawshank-redemption", "star-trek-the-next-generation"])
+      expect(type(slug)).toBe("Thematic Parallel");
+  });
+  it("keeps every study’s categories within the filter set and every slug unique", () => {
+    const valid = ["explicit", "historical", "film", "literature"];
+    for (const s of RECEPTION) for (const c of s.categories) expect(valid).toContain(c);
+    expect(new Set(RECEPTION.map((s) => s.slug)).size).toBe(RECEPTION.length);
+  });
   it("links concept pills only to existing lexicon entries", () => {
     for (const s of RECEPTION) for (const c of s.concepts) expect(LEXICON.some((t) => t.slug === c)).toBe(true);
   });
   it("surfaces studies on referenced chapters and concepts only", () => {
     expect(receptionFor.chapter("meditations", "11").map((s) => s.slug)).toEqual(["gladiator"]);
-    expect(receptionFor.chapter("meditations", "4")).toEqual([]);
+    expect(receptionFor.chapter("meditations", "4").map((s) => s.slug)).toEqual(["the-shawshank-redemption"]);
+    expect(receptionFor.chapter("meditations", "7")).toEqual([]);
     expect(receptionFor.concept("prohairesis").length).toBeGreaterThan(0);
   });
   it("copies plain text and a Markdown permalink to the paragraph", () => {
